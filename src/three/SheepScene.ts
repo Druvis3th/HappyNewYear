@@ -144,22 +144,38 @@ function createBlessingLabelTexture(
   ctx.scale(dpr, dpr);
 
   if (isUser) {
-    // Sleek luminous pill badge for real user blessings
-    const r = h / 2;
+    // Refined Neo-Chinese gilded lacquer plaque tag (square-chamfered with double hairline + diamond seal)
+    const r = 5;
     ctx.beginPath();
     ctx.roundRect(2, 2, w - 4, h - 4, r);
     ctx.fillStyle = t3.userTextBg;
     ctx.fill();
-    ctx.lineWidth = isPinned ? 2 : 1.35;
+    ctx.lineWidth = isPinned ? 1.8 : 1.25;
     ctx.strokeStyle = isPinned ? t3.pinnedTextBorder : t3.userTextBorder;
     ctx.stroke();
 
-    // Small luminous beacon dot on the left
+    // Subtle inner gilded hairline
     ctx.beginPath();
-    ctx.arc(padX + 2, h / 2, isPinned ? 4.2 : 3.4, 0, Math.PI * 2);
-    ctx.fillStyle = isPinned ? t3.pinnedTextColor : t3.hornColor;
+    ctx.roundRect(5, 5, w - 10, h - 10, 3);
+    ctx.lineWidth = 0.7;
+    ctx.strokeStyle = isPinned
+      ? 'rgba(246, 202, 114, 0.36)'
+      : 'rgba(233, 185, 102, 0.24)';
+    ctx.stroke();
+
+    // Small diamond cinnabar/gold seal marker on the left
+    const dx = padX + 2;
+    const dy = h / 2;
+    const dr = isPinned ? 4.4 : 3.5;
+    ctx.beginPath();
+    ctx.moveTo(dx, dy - dr);
+    ctx.lineTo(dx + dr, dy);
+    ctx.lineTo(dx, dy + dr);
+    ctx.lineTo(dx - dr, dy);
+    ctx.closePath();
+    ctx.fillStyle = isPinned ? '#f4c675' : '#d6513c';
     ctx.shadowColor = t3.hornColor;
-    ctx.shadowBlur = 8;
+    ctx.shadowBlur = 7;
     ctx.fill();
     ctx.shadowBlur = 0;
 

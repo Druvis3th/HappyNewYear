@@ -102,9 +102,12 @@ defineExpose({ open, close, setError, resetAndClose });
     class="composer-dialog"
   >
     <div class="dialog-head">
-      <div>
-        <h1 id="composer-title" class="dialog-title">写下你的 2027 祝福</h1>
-        <p class="dialog-desc">提交后，你的祝福将化作微光飞入这只 3D 祝福羊。</p>
+      <div class="head-title-group">
+        <span class="dialog-seal" aria-hidden="true">笺</span>
+        <div>
+          <h1 id="composer-title" class="dialog-title">写下你的 2027 祝福</h1>
+          <p class="dialog-desc">提交后，你的祝福将化作微光飞入这只 3D 祝福羊。</p>
+        </div>
       </div>
       <button type="button" class="icon-close" aria-label="关闭弹窗" @click="close">
         ✕
@@ -170,31 +173,53 @@ defineExpose({ open, close, setError, resetAndClose });
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 20px 22px 12px;
-  border-bottom: 1px solid var(--border);
+  padding: 22px 24px 14px;
+  border-bottom: 1px solid var(--paper-hairline);
+}
+
+.head-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog-seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .dialog-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
 }
 
 .dialog-desc {
   margin: 4px 0 0;
+  font-family: var(--font-serif);
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--ink-muted);
 }
 
 .icon-close {
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 4px;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -202,12 +227,12 @@ defineExpose({ open, close, setError, resetAndClose });
 }
 
 .icon-close:hover {
-  color: var(--text-primary);
-  background: var(--accent-soft);
+  color: var(--ink-primary);
+  background: var(--paper-muted);
 }
 
 .composer-form {
-  padding: 16px 22px 22px;
+  padding: 18px 24px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -226,108 +251,128 @@ defineExpose({ open, close, setError, resetAndClose });
 }
 
 label {
-  font-size: 12px;
-  color: var(--text-secondary);
-  letter-spacing: 0.04em;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.08em;
 }
 
 .counter {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .counter.warn {
-  color: #f07167;
+  color: var(--cinnabar);
 }
 
 textarea,
 input {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(127, 127, 127, 0.08);
-  color: var(--text-primary);
+  border-radius: 4px;
+  border: 1px solid var(--paper-hairline-strong);
+  background: #ffffff;
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.65;
   resize: none;
   outline: none;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--ink-muted);
 }
 
 textarea:focus,
 input:focus {
-  border-color: var(--border-strong);
-  background: rgba(127, 127, 127, 0.12);
+  border-color: var(--cinnabar);
+  box-shadow: 0 0 0 3px rgba(178, 44, 36, 0.1);
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .chip {
-  font-size: 11px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--paper-hairline);
+  background: var(--paper-canvas);
+  color: var(--ink-secondary);
   cursor: pointer;
   transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
 }
 
 .chip:hover {
-  color: var(--accent);
-  border-color: var(--border-strong);
-  background: var(--accent-soft);
+  color: var(--cinnabar);
+  border-color: var(--cinnabar-border);
+  background: var(--cinnabar-soft);
 }
 
 .error-msg {
   margin: 0;
-  font-size: 12px;
-  color: #f07167;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--cinnabar);
 }
 
 .dialog-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-hairline);
 }
 
 .btn-ghost,
 .btn-primary {
+  font-family: var(--font-serif);
+  letter-spacing: 0.1em;
   padding: 9px 18px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 13px;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .btn-ghost {
-  border: 1px solid var(--border);
+  border: 1px solid var(--paper-hairline-strong);
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
 }
 
 .btn-ghost:hover {
-  background: var(--accent-soft);
-  color: var(--text-primary);
+  background: var(--paper-muted);
+  color: var(--ink-primary);
 }
 
 .btn-primary {
-  border: 1px solid transparent;
-  background: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
+  border: 1px solid var(--cinnabar);
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  font-weight: 500;
 }
 
 .btn-primary:hover {
-  opacity: 0.92;
+  background: var(--cinnabar-hover);
+  border-color: var(--cinnabar-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 </style>

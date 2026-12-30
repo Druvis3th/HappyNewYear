@@ -88,11 +88,14 @@ defineExpose({ open, close });
     class="wall-dialog"
   >
     <div class="dialog-head">
-      <div>
-        <h1 id="wall-title" class="dialog-title" @click="handleTitleTap">2027 祝福墙</h1>
-        <p class="dialog-desc">
-          共 {{ blessings.length }} 条祝福织就这只羊 · 点击任意一条在 3D 羊身上定位
-        </p>
+      <div class="head-title-group">
+        <span class="dialog-seal" aria-hidden="true">录</span>
+        <div>
+          <h1 id="wall-title" class="dialog-title" @click="handleTitleTap">2027 祝福墙</h1>
+          <p class="dialog-desc">
+            共 {{ blessings.length }} 条祝福织就这只羊 · 点击任意一条在 3D 羊身上定位
+          </p>
+        </div>
       </div>
       <button type="button" class="icon-close" aria-label="关闭祝福墙" @click="close">
         ✕
@@ -183,86 +186,117 @@ defineExpose({ open, close });
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 18px 20px 12px;
-  border-bottom: 1px solid var(--border);
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid var(--paper-hairline);
+  flex-shrink: 0;
+}
+
+.head-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog-seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
 }
 
 .dialog-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
 }
 
 .dialog-desc {
   margin: 4px 0 0;
+  font-family: var(--font-serif);
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--ink-muted);
 }
 
 .icon-close {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 4px;
   cursor: pointer;
 }
 
 .icon-close:hover {
-  background: var(--accent-soft);
-  color: var(--text-primary);
+  background: var(--paper-muted);
+  color: var(--ink-primary);
 }
 
 .filter-bar {
   display: flex;
   gap: 8px;
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--border);
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--paper-hairline);
+  background: var(--paper-canvas);
   flex-shrink: 0;
 }
 
 .filter-btn {
-  border: 1px solid var(--border);
+  border: 1px solid var(--paper-hairline-strong);
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
   font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 999px;
+  letter-spacing: 0.08em;
+  padding: 5px 13px;
+  border-radius: 4px;
   cursor: pointer;
 }
 
 .filter-btn.active {
-  background: var(--accent);
-  color: var(--accent-text);
-  border-color: transparent;
-  font-weight: 600;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  border-color: var(--cinnabar);
+  font-weight: 500;
 }
 
 .wall-list {
-  padding: 14px 20px 20px;
+  padding: 14px 22px 22px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  background: var(--paper-canvas);
 }
 
 .wall-card {
-  padding: 13px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(127, 127, 127, 0.06);
+  padding: 14px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--paper-hairline);
+  background: var(--paper-surface);
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
+.wall-card.friend {
+  border-left: 2.5px solid var(--ink-primary);
+}
+
 .wall-card.pinned {
-  border-color: var(--border-strong);
-  background: var(--accent-soft);
+  border-color: var(--cinnabar-border);
+  border-left: 3px solid var(--cinnabar);
+  background: #ffffff;
 }
 
 .card-top {
@@ -275,65 +309,75 @@ defineExpose({ open, close });
 .author-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .tag-pin,
 .tag-friend {
+  font-family: var(--font-serif);
   font-size: 10px;
+  letter-spacing: 0.08em;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: 2px;
   font-weight: 600;
 }
 
 .tag-pin {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--cinnabar);
+  color: #fcf9f2;
 }
 
 .tag-friend {
-  border: 1px solid var(--border-strong);
-  color: var(--accent);
+  border: 1px solid var(--paper-hairline-strong);
+  color: var(--ink-secondary);
 }
 
 .author {
-  font-size: 13px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
   font-weight: 600;
-  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
 }
 
 .short-chip {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: 11px;
-  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
 }
 
 .card-content {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
 }
 
 .card-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--paper-hairline);
 }
 
 .mini-btn {
   border: none;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
   font-size: 12px;
-  padding: 3px 6px;
-  border-radius: 6px;
+  letter-spacing: 0.04em;
+  padding: 3px 7px;
+  border-radius: 3px;
   cursor: pointer;
 }
 
 .mini-btn:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--cinnabar);
+  background: var(--cinnabar-soft);
 }
 
 .admin-banner {
@@ -341,22 +385,29 @@ defineExpose({ open, close });
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 20px;
+  padding: 8px 22px;
+  font-family: var(--font-serif);
   font-size: 12px;
-  color: #f3ca7d;
-  background: rgba(168, 41, 33, 0.24);
-  border-bottom: 1px solid var(--border);
+  color: var(--cinnabar);
+  background: rgba(178, 44, 36, 0.08);
+  border-bottom: 1px solid var(--cinnabar-border);
   flex-shrink: 0;
 }
 
 .admin-exit-btn {
-  border: 1px solid rgba(229, 183, 105, 0.45);
+  border: 1px solid var(--cinnabar-border);
   background: transparent;
-  color: #f8eedb;
+  color: var(--cinnabar);
+  font-family: var(--font-serif);
   font-size: 11px;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: 3px;
   cursor: pointer;
+}
+
+.admin-exit-btn:hover {
+  background: var(--cinnabar);
+  color: #fcf9f2;
 }
 
 .foot-right {
@@ -366,15 +417,16 @@ defineExpose({ open, close });
 }
 
 .mini-btn.admin-op {
-  color: #f0ca82;
+  color: var(--ink-primary);
+  font-weight: 600;
 }
 
 .mini-btn.admin-del {
-  color: #f08a7e;
+  color: var(--cinnabar);
 }
 
 .mini-btn.admin-del:hover {
-  background: rgba(201, 59, 43, 0.2);
-  color: #ffaaa0;
+  background: var(--cinnabar);
+  color: #fcf9f2;
 }
 </style>

@@ -577,7 +577,7 @@ onBeforeUnmount(() => {
   background: var(--lacquer-deep);
 }
 
-/* 右侧克制竖排章节导览 */
+/* 右侧克制竖排章节导览（玄墨半透 + 朱砂菱形激活点，适配明暗双背景） */
 .chapter-rail {
   position: fixed;
   right: 18px;
@@ -586,11 +586,12 @@ onBeforeUnmount(() => {
   z-index: 35;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 12px 8px;
-  border-radius: 999px;
-  background: rgba(24, 5, 8, 0.56);
-  border: 1px solid rgba(229, 183, 105, 0.22);
+  gap: 13px;
+  padding: 13px 8px;
+  border-radius: 4px;
+  background: rgba(20, 17, 17, 0.82);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(8px);
 }
 
@@ -601,28 +602,30 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   cursor: pointer;
-  color: rgba(240, 218, 184, 0.52);
+  color: rgba(244, 239, 230, 0.48);
   transition: color 0.18s ease;
 }
 
 .rail-item:hover,
 .rail-item.active {
-  color: #f3ca7d;
+  color: var(--text-ivory);
 }
 
 .rail-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 1px;
+  transform: rotate(45deg);
   border: 1px solid currentColor;
-  transition: background 0.18s ease, transform 0.18s ease;
+  transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
 }
 
 .rail-item.active .rail-dot {
-  background: #e5b769;
-  transform: scale(1.25);
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  transform: rotate(45deg) scale(1.22);
 }
 
 .rail-label {
@@ -631,7 +634,7 @@ onBeforeUnmount(() => {
   letter-spacing: 0.1em;
 }
 
-/* 终章 3D 祝福羊舞台 */
+/* 终章 3D 祝福羊舞台：深邃松烟夜空，让粒子羊与中式拖尾烟花极高对比绽放 */
 .finale-section {
   position: relative;
   height: 100vh;
@@ -639,22 +642,17 @@ onBeforeUnmount(() => {
   min-height: 520px;
   width: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 42%, #431017 0%, #24080c 55%, #140406 100%);
+  background:
+    radial-gradient(ellipse 68% 50% at 50% 42%, rgba(178, 44, 36, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, #100e0e 0%, #141111 60%, #0d0b0c 100%);
 }
 
 .finale-frame {
   position: absolute;
   inset: 16px;
-  border: 1px solid rgba(229, 183, 105, 0.22);
+  border: 1px solid rgba(244, 239, 230, 0.1);
   pointer-events: none;
   z-index: 3;
-}
-
-.finale-frame::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(229, 183, 105, 0.08);
 }
 
 .f-corner {
@@ -707,17 +705,17 @@ onBeforeUnmount(() => {
   font-family: var(--font-serif);
   font-size: 12px;
   letter-spacing: 0.14em;
-  color: #f8eedb;
+  color: var(--text-ivory);
   padding: 1px 10px;
-  border-left: 1px solid rgba(229, 183, 105, 0.6);
-  border-right: 1px solid rgba(229, 183, 105, 0.6);
+  border-left: 2px solid var(--cinnabar);
+  background: rgba(178, 44, 36, 0.16);
 }
 
 .finale-kicker {
   font-family: var(--font-serif);
   font-size: 11.5px;
   letter-spacing: 0.28em;
-  color: rgba(235, 198, 134, 0.8);
+  color: var(--brass);
 }
 
 .finale-title {
@@ -726,29 +724,28 @@ onBeforeUnmount(() => {
   font-size: clamp(22px, 3.2vw, 31px);
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: #f9f0de;
+  color: var(--text-ivory);
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
 }
 
 .finale-title .sep {
-  color: #e5b769;
-  opacity: 0.65;
+  color: var(--cinnabar);
 }
 
 .finale-meta {
-  margin-top: 7px;
+  margin-top: 8px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
   pointer-events: auto;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(28, 6, 10, 0.62);
-  border: 1px solid rgba(229, 183, 105, 0.22);
+  padding: 5px 14px;
+  border-radius: 4px;
+  background: rgba(20, 17, 17, 0.78);
+  border: 1px solid var(--ink-hairline);
   backdrop-filter: blur(8px);
 }
 
@@ -757,55 +754,56 @@ onBeforeUnmount(() => {
   font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   letter-spacing: 0.08em;
-  color: #f3d7a0;
+  color: var(--text-ivory);
 }
 
 .meta-sep {
-  opacity: 0.45;
-  color: #e5b769;
+  opacity: 0.35;
+  color: var(--text-ivory);
 }
 
 .mini-sign {
   font-family: var(--font-serif);
   font-size: 12px;
   letter-spacing: 0.08em;
-  color: rgba(244, 229, 204, 0.82);
+  color: var(--text-ivory-2);
 }
 
 .midnight-btn {
-  border: 1px solid rgba(229, 183, 105, 0.36);
+  border: 1px solid var(--ink-hairline-strong);
   background: transparent;
-  color: #f3d7a0;
+  color: var(--text-ivory);
   font-family: var(--font-serif);
   font-size: 11px;
   letter-spacing: 0.08em;
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: 3px;
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .midnight-btn:hover,
 .midnight-btn.active {
-  background: #e5b769;
-  color: #24070b;
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #fcf9f2;
 }
 
 .back-up-btn {
-  border: 1px solid rgba(229, 183, 105, 0.28);
+  border: 1px solid var(--ink-hairline);
   background: transparent;
-  color: rgba(244, 229, 204, 0.8);
+  color: var(--text-ivory-2);
   font-family: var(--font-serif);
   font-size: 11px;
   letter-spacing: 0.06em;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 3px;
   cursor: pointer;
 }
 
 .back-up-btn:hover {
-  border-color: rgba(229, 183, 105, 0.6);
-  color: #f9eed9;
+  border-color: var(--ink-hairline-strong);
+  color: var(--text-ivory);
 }
 
 .lbl-short {
@@ -832,23 +830,24 @@ onBeforeUnmount(() => {
   font-family: var(--font-serif);
   font-size: 11.5px;
   letter-spacing: 0.08em;
-  color: rgba(235, 208, 172, 0.72);
+  color: var(--text-ivory-3);
   text-align: center;
   user-select: none;
 }
 
+/* 终章底部玄墨极简底座条 + 纯矿石朱砂主操作 */
 .action-dock {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border-radius: 5px;
+  background: rgba(22, 19, 19, 0.9);
+  border: 1px solid rgba(244, 239, 230, 0.14);
   box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .dock-btn {
@@ -858,19 +857,19 @@ onBeforeUnmount(() => {
   gap: 6px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--text-ivory);
   font-family: var(--font-serif);
   font-size: 13px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 3px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
 }
 
 .dock-btn:hover {
-  background: var(--accent-soft);
+  background: rgba(244, 239, 230, 0.08);
 }
 
 .dock-btn:active {
@@ -878,29 +877,35 @@ onBeforeUnmount(() => {
 }
 
 .dock-btn.primary {
-  background: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  border-color: var(--cinnabar);
+  font-weight: 500;
   padding: 8px 18px;
 }
 
 .dock-btn.primary:hover {
-  opacity: 0.92;
-  background: var(--accent);
+  background: var(--cinnabar-hover);
+  border-color: var(--cinnabar-hover);
 }
 
 .dock-btn.firework-btn {
-  color: #f3ca7d;
-  border-color: rgba(229, 183, 105, 0.3);
+  color: var(--brass);
+  border-color: rgba(199, 176, 138, 0.28);
+}
+
+.dock-btn.firework-btn:hover {
+  background: rgba(199, 176, 138, 0.12);
+  border-color: rgba(199, 176, 138, 0.52);
 }
 
 .count-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-size: 11px;
   padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-radius: 2px;
+  background: rgba(244, 239, 230, 0.1);
+  color: var(--text-ivory-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -910,14 +915,16 @@ onBeforeUnmount(() => {
   top: max(18px, env(safe-area-inset-top));
   transform: translateX(-50%);
   z-index: 50;
-  padding: 8px 18px;
+  padding: 9px 20px;
   border-radius: 4px;
-  background: var(--surface-strong);
-  border: 1px solid var(--border-strong);
-  color: #f5d89e;
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-hairline-strong);
+  border-left: 3px solid var(--cinnabar);
+  color: var(--ink-primary);
   font-family: var(--font-serif);
   font-size: 13px;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   box-shadow: var(--shadow-lg);
 }
 

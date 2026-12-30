@@ -103,7 +103,7 @@ defineProps<{
     />
     <path
       d="M0 124C190 92 340 112 510 82C690 50 840 108 1030 78C1190 52 1330 92 1440 108"
-      stroke="rgba(229, 183, 105, 0.25)"
+      stroke="rgba(199, 176, 138, 0.24)"
       stroke-width="1"
     />
   </svg>
@@ -116,41 +116,41 @@ defineProps<{
 
 <style scoped>
 .orn-huiwen {
-  width: 34px;
-  height: 34px;
-  color: rgba(229, 183, 105, 0.5);
+  width: 28px;
+  height: 28px;
+  color: rgba(199, 176, 138, 0.34);
   pointer-events: none;
 }
 
 .orn-cloud {
-  width: min(82vw, 340px);
-  height: 24px;
-  color: rgba(229, 183, 105, 0.72);
+  width: min(76vw, 300px);
+  height: 22px;
+  color: rgba(138, 128, 119, 0.42);
   display: block;
 }
 
 .orn-lantern {
-  width: 52px;
-  height: 126px;
-  color: rgba(232, 186, 108, 0.82);
+  width: 46px;
+  height: 112px;
+  color: rgba(199, 176, 138, 0.58);
   transform-origin: 50% 0%;
-  animation: lanternSway 6.5s ease-in-out infinite;
+  animation: lanternSway 7s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes lanternSway {
   0%, 100% {
-    transform: rotate(-2.2deg);
+    transform: rotate(-1.8deg);
   }
   50% {
-    transform: rotate(2.2deg);
+    transform: rotate(1.8deg);
   }
 }
 
 .orn-mountains {
   width: 100%;
-  height: clamp(64px, 10vw, 130px);
-  color: #100305;
+  height: clamp(54px, 8vw, 108px);
+  color: #f6f1e7;
   display: block;
   pointer-events: none;
 }
@@ -161,16 +161,15 @@ defineProps<{
   justify-content: center;
   writing-mode: vertical-rl;
   font-family: var(--font-serif);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   line-height: 1;
-  padding: 7px 5px 5px;
-  color: #f8eedb;
-  background: #a3251f;
-  border: 1px solid rgba(242, 200, 124, 0.65);
-  border-radius: 3px;
-  box-shadow: inset 0 0 0 1px rgba(248, 238, 219, 0.18);
+  padding: 6px 5px 4px;
+  color: #fcf9f2;
+  background: var(--cinnabar);
+  border: 1px solid rgba(178, 44, 36, 0.85);
+  border-radius: 2px;
   user-select: none;
 }
 

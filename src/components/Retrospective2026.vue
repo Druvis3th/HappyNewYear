@@ -110,10 +110,12 @@ const nextLabel = computed(() => {
 </template>
 
 <style scoped>
+/* 全幅宣纸白展厅：大面积留白 + 松墨正黑 + 朱砂点睛 */
 .retro-section {
   position: relative;
-  padding: clamp(72px, 10vw, 118px) 20px clamp(64px, 8vw, 96px);
-  background: linear-gradient(180deg, #160406 0%, #24080c 42%, #1a0508 100%);
+  padding: clamp(76px, 10vw, 124px) 20px clamp(68px, 8vw, 104px);
+  background: var(--paper-canvas);
+  color: var(--ink-primary);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -121,8 +123,8 @@ const nextLabel = computed(() => {
 
 .section-intro {
   text-align: center;
-  max-width: 640px;
-  margin-bottom: 32px;
+  max-width: 600px;
+  margin-bottom: 38px;
 }
 
 .chapter-kicker {
@@ -130,7 +132,7 @@ const nextLabel = computed(() => {
   font-family: var(--font-serif);
   font-size: 12px;
   letter-spacing: 0.3em;
-  color: rgba(229, 183, 105, 0.82);
+  color: var(--cinnabar);
   margin-bottom: 10px;
 }
 
@@ -140,82 +142,82 @@ const nextLabel = computed(() => {
   font-size: clamp(24px, 3.6vw, 34px);
   font-weight: 500;
   letter-spacing: 0.14em;
-  color: #f8eedb;
+  color: var(--ink-primary);
 }
 
 .chapter-lead {
   margin: 12px 0 0;
   font-size: 14px;
-  line-height: 1.85;
-  color: rgba(242, 224, 198, 0.76);
-  letter-spacing: 0.04em;
+  line-height: 1.9;
+  color: var(--ink-secondary);
+  letter-spacing: 0.03em;
 }
 
+/* 建筑感极简下划线标签（取代厚重棕色文件夹 tab） */
 .volume-tabs {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: -1px;
-  z-index: 3;
+  gap: 8px 28px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--paper-hairline);
+  width: min(100%, 880px);
 }
 
 .volume-tab {
+  position: relative;
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  padding: 10px 20px;
-  border: 1px solid rgba(229, 183, 105, 0.3);
-  border-bottom: none;
-  border-radius: 4px 4px 0 0;
-  background: rgba(44, 11, 16, 0.72);
-  color: rgba(244, 228, 200, 0.76);
+  padding: 10px 6px 12px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--ink-muted);
   font-family: var(--font-serif);
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .volume-tab:hover {
-  background: rgba(68, 17, 24, 0.9);
-  color: #fbf3e4;
+  color: var(--ink-primary);
 }
 
 .volume-tab.active {
-  background: var(--paper-bg);
   color: var(--ink-primary);
-  border-color: rgba(229, 183, 105, 0.55);
+  border-bottom-color: var(--cinnabar);
   font-weight: 600;
 }
 
 .tab-num {
   font-size: 11px;
-  letter-spacing: 0.14em;
-  opacity: 0.7;
+  letter-spacing: 0.12em;
+  color: var(--cinnabar);
+  opacity: 0.78;
 }
 
 .tab-name {
-  font-size: 14px;
+  font-size: 14.5px;
   letter-spacing: 0.08em;
 }
 
 .tab-name-short {
   display: none;
-  font-size: 13px;
+  font-size: 13.5px;
   letter-spacing: 0.06em;
 }
 
-/* 宣纸展页主体 */
+/* 素绢纸面展页：1px 极细墨线 + 克制微投影 */
 .xuan-sheet {
   position: relative;
   width: min(100%, 880px);
-  background: linear-gradient(180deg, #f5ecd9 0%, #eee2cb 100%);
+  background: var(--paper-surface);
   color: var(--ink-primary);
-  border: 1px solid rgba(229, 183, 105, 0.55);
-  border-radius: 4px;
-  padding: clamp(26px, 4.5vw, 48px) clamp(20px, 4.5vw, 52px);
-  box-shadow:
-    0 28px 64px rgba(8, 1, 2, 0.55),
-    inset 0 0 0 6px rgba(168, 128, 76, 0.09);
+  border: 1px solid var(--paper-hairline);
+  border-radius: 6px;
+  padding: clamp(28px, 4.5vw, 50px) clamp(22px, 4.5vw, 54px);
+  box-shadow: var(--shadow-soft);
   overflow: hidden;
 }
 
@@ -223,9 +225,9 @@ const nextLabel = computed(() => {
   position: absolute;
   right: -18px;
   top: -18px;
-  width: 150px;
-  height: 150px;
-  color: rgba(138, 92, 52, 0.1);
+  width: 144px;
+  height: 144px;
+  color: rgba(29, 25, 23, 0.045);
   pointer-events: none;
 }
 
@@ -236,7 +238,7 @@ const nextLabel = computed(() => {
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 18px;
-  border-bottom: 1px solid var(--paper-border);
+  border-bottom: 1px solid var(--paper-hairline);
 }
 
 .sheet-title-wrap {
@@ -257,17 +259,17 @@ const nextLabel = computed(() => {
 .sheet-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(20px, 2.8vw, 26px);
+  font-size: clamp(20px, 2.8vw, 25px);
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--ink-primary);
 }
 
 .sheet-preface {
-  margin: 18px 0 26px;
+  margin: 20px 0 28px;
   font-family: var(--font-serif);
   font-size: 14.5px;
-  line-height: 1.9;
+  line-height: 1.95;
   color: var(--ink-secondary);
   padding-left: 14px;
   border-left: 2px solid var(--cinnabar);
@@ -283,24 +285,20 @@ const nextLabel = computed(() => {
 
 .chronicle-item {
   display: grid;
-  grid-template-columns: 44px 1fr 195px;
-  gap: 18px 24px;
-  padding: 20px 0;
-  border-top: 1px solid rgba(126, 86, 46, 0.18);
+  grid-template-columns: 44px 1fr 200px;
+  gap: 18px 26px;
+  padding: 22px 0;
+  border-top: 1px solid var(--paper-hairline);
   align-items: start;
-}
-
-.chronicle-item:first-child {
-  border-top-style: dashed;
 }
 
 .entry-index {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--cinnabar);
   letter-spacing: 0.1em;
-  padding-top: 2px;
+  padding-top: 3px;
 }
 
 .entry-title {
@@ -315,7 +313,7 @@ const nextLabel = computed(() => {
 .entry-body {
   margin: 0;
   font-size: 14px;
-  line-height: 1.85;
+  line-height: 1.9;
   color: var(--ink-secondary);
 }
 
@@ -325,10 +323,10 @@ const nextLabel = computed(() => {
   gap: 8px;
   font-family: var(--font-serif);
   font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--cinnabar);
-  padding-left: 14px;
-  border-left: 1px solid rgba(168, 41, 33, 0.22);
+  line-height: 1.75;
+  color: var(--ink-muted);
+  padding-left: 16px;
+  border-left: 1px solid var(--paper-hairline);
 }
 
 .margin-dot {
@@ -336,14 +334,14 @@ const nextLabel = computed(() => {
   height: 5px;
   border-radius: 50%;
   background: var(--cinnabar);
-  margin-top: 8px;
+  margin-top: 9px;
   flex-shrink: 0;
 }
 
 .sheet-footer {
   margin-top: 22px;
   padding-top: 18px;
-  border-top: 1px solid var(--paper-border);
+  border-top: 1px solid var(--paper-hairline);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -359,21 +357,22 @@ const nextLabel = computed(() => {
 }
 
 .sheet-next-btn {
-  border: 1px solid rgba(168, 41, 33, 0.45);
+  border: 1px solid var(--cinnabar-border);
   background: transparent;
   color: var(--cinnabar);
   font-family: var(--font-serif);
   font-size: 13px;
   letter-spacing: 0.1em;
   padding: 7px 16px;
-  border-radius: 3px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .sheet-next-btn:hover {
   background: var(--cinnabar);
-  color: #f8eedb;
+  border-color: var(--cinnabar);
+  color: #fcf9f2;
 }
 
 @media (max-width: 760px) {
@@ -383,18 +382,17 @@ const nextLabel = computed(() => {
   }
   .entry-margin {
     grid-column: 2;
-    padding-left: 10px;
+    padding-left: 12px;
     margin-top: 2px;
   }
   .volume-tabs {
-    width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 4px;
   }
   .volume-tab {
     justify-content: center;
-    padding: 9px 6px;
+    padding: 10px 4px;
     gap: 4px;
   }
   .tab-name {

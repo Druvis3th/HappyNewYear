@@ -66,9 +66,12 @@ defineExpose({ open, close });
     class="admin-dialog"
   >
     <div class="dialog-head">
-      <div>
-        <h1 id="admin-auth-title" class="dialog-title">管理入口</h1>
-        <p class="dialog-desc">验证口令后，可在祝福墙直接置顶或删除留言。</p>
+      <div class="head-title-group">
+        <span class="dialog-seal" aria-hidden="true">印</span>
+        <div>
+          <h1 id="admin-auth-title" class="dialog-title">管理入口</h1>
+          <p class="dialog-desc">验证口令后，可在祝福墙直接置顶或删除留言。</p>
+        </div>
       </div>
       <button type="button" class="icon-close" aria-label="关闭管理弹窗" @click="close">
         ✕
@@ -106,41 +109,63 @@ defineExpose({ open, close });
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 20px 22px 12px;
-  border-bottom: 1px solid var(--border);
+  padding: 22px 24px 14px;
+  border-bottom: 1px solid var(--paper-hairline);
+}
+
+.head-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog-seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .dialog-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
 }
 
 .dialog-desc {
   margin: 4px 0 0;
+  font-family: var(--font-serif);
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--ink-muted);
 }
 
 .icon-close {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 4px;
   cursor: pointer;
 }
 
 .icon-close:hover {
-  color: var(--text-primary);
-  background: var(--accent-soft);
+  color: var(--ink-primary);
+  background: var(--paper-muted);
 }
 
 .admin-form {
-  padding: 16px 22px 22px;
+  padding: 18px 24px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -153,56 +178,78 @@ defineExpose({ open, close });
 }
 
 label {
-  font-size: 12px;
-  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
 }
 
 input {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(127, 127, 127, 0.08);
-  color: var(--text-primary);
+  border-radius: 4px;
+  border: 1px solid var(--paper-hairline-strong);
+  background: #ffffff;
+  color: var(--ink-primary);
   font-size: 16px;
   outline: none;
 }
 
+input::placeholder {
+  color: var(--ink-muted);
+}
+
 input:focus {
-  border-color: var(--border-strong);
+  border-color: var(--cinnabar);
+  box-shadow: 0 0 0 3px rgba(178, 44, 36, 0.1);
 }
 
 .error-msg {
   margin: 0;
-  font-size: 12px;
-  color: #f07167;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--cinnabar);
 }
 
 .dialog-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper-hairline);
 }
 
 .btn-ghost,
 .btn-primary {
+  font-family: var(--font-serif);
+  letter-spacing: 0.1em;
   padding: 9px 18px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 13px;
   cursor: pointer;
 }
 
 .btn-ghost {
-  border: 1px solid var(--border);
+  border: 1px solid var(--paper-hairline-strong);
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--paper-muted);
+  color: var(--ink-primary);
 }
 
 .btn-primary {
-  border: 1px solid transparent;
-  background: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
+  border: 1px solid var(--cinnabar);
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: var(--cinnabar-hover);
+  border-color: var(--cinnabar-hover);
 }
 
 .btn-primary:disabled {

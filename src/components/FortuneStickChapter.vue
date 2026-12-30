@@ -172,10 +172,14 @@ function drawSlip() {
 </template>
 
 <style scoped>
+/* 仪式感松烟玄黑章：衬托朱漆竹筒与素白宣纸签文 */
 .fortune-section {
   position: relative;
-  padding: clamp(56px, 8vw, 96px) 20px clamp(72px, 10vw, 116px);
-  background: linear-gradient(180deg, #1a0508 0%, #2a0a0f 55%, #190407 100%);
+  padding: clamp(68px, 9vw, 112px) 20px clamp(76px, 10vw, 120px);
+  background:
+    radial-gradient(ellipse 56% 40% at 50% 30%, rgba(178, 44, 36, 0.12) 0%, transparent 72%),
+    linear-gradient(180deg, #131111 0%, #171414 100%);
+  color: var(--text-ivory);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -183,12 +187,13 @@ function drawSlip() {
 
 .top-cloud {
   margin-bottom: 36px;
+  color: rgba(199, 176, 138, 0.36);
 }
 
 .section-intro {
   text-align: center;
   max-width: 580px;
-  margin-bottom: 38px;
+  margin-bottom: 42px;
 }
 
 .chapter-kicker {
@@ -196,7 +201,7 @@ function drawSlip() {
   font-family: var(--font-serif);
   font-size: 12px;
   letter-spacing: 0.3em;
-  color: rgba(229, 183, 105, 0.82);
+  color: var(--brass);
   margin-bottom: 10px;
 }
 
@@ -206,21 +211,21 @@ function drawSlip() {
   font-size: clamp(24px, 3.6vw, 34px);
   font-weight: 500;
   letter-spacing: 0.14em;
-  color: #f8eedb;
+  color: var(--text-ivory);
 }
 
 .chapter-lead {
   margin: 12px 0 0;
   font-size: 14px;
-  line-height: 1.85;
-  color: rgba(242, 224, 198, 0.76);
+  line-height: 1.9;
+  color: var(--text-ivory-2);
 }
 
 .fortune-stage {
   width: min(100%, 840px);
   display: grid;
   grid-template-columns: 240px 1fr;
-  gap: 32px;
+  gap: 36px;
   align-items: center;
 }
 
@@ -228,7 +233,7 @@ function drawSlip() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
 }
 
 .cylinder-btn {
@@ -276,18 +281,18 @@ function drawSlip() {
   font-family: var(--font-serif);
   font-size: 14px;
   letter-spacing: 0.16em;
-  padding: 10px 26px;
-  border-radius: 3px;
-  background: #e5b769;
-  color: #24070b;
-  border: 1px solid #f2ca82;
-  font-weight: 600;
+  padding: 10px 28px;
+  border-radius: 4px;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  border: 1px solid var(--cinnabar);
+  font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.16s ease, transform 0.15s ease;
+  transition: background 0.16s ease, transform 0.15s ease;
 }
 
 .draw-btn:hover:not(:disabled) {
-  opacity: 0.92;
+  background: var(--cinnabar-hover);
   transform: translateY(-1px);
 }
 
@@ -304,14 +309,13 @@ function drawSlip() {
 
 .paper-slip {
   width: 100%;
-  background: linear-gradient(180deg, #f5ecd9 0%, #ede0c8 100%);
+  background: var(--paper-surface);
   color: var(--ink-primary);
-  border: 1px solid rgba(229, 183, 105, 0.55);
-  border-radius: 4px;
-  padding: 26px 30px;
-  box-shadow:
-    0 20px 48px rgba(8, 1, 2, 0.45),
-    inset 0 0 0 5px rgba(168, 41, 33, 0.08);
+  border: 1px solid rgba(244, 239, 230, 0.2);
+  border-top: 3px solid var(--cinnabar);
+  border-radius: 6px;
+  padding: 26px 32px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
 }
 
 .slip-head {
@@ -319,7 +323,7 @@ function drawSlip() {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 12px;
-  border-bottom: 1px dashed rgba(126, 86, 46, 0.3);
+  border-bottom: 1px solid var(--paper-hairline);
 }
 
 .slip-num {
@@ -334,7 +338,7 @@ function drawSlip() {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: #f8eedb;
+  color: #fcf9f2;
   background: var(--cinnabar);
   padding: 3px 10px;
   border-radius: 2px;
@@ -360,15 +364,15 @@ function drawSlip() {
 .slip-note {
   margin: 0;
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--ink-secondary);
 }
 
 .yiji-grid {
   margin: 18px 0 0;
   padding: 12px 0;
-  border-top: 1px solid rgba(126, 86, 46, 0.18);
-  border-bottom: 1px solid rgba(126, 86, 46, 0.18);
+  border-top: 1px solid var(--paper-hairline);
+  border-bottom: 1px solid var(--paper-hairline);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
@@ -384,8 +388,8 @@ function drawSlip() {
   font-family: var(--font-serif);
   font-size: 12px;
   font-weight: 600;
-  color: #f8eedb;
-  background: #3d5a45;
+  color: #fcf9f2;
+  background: #3d5245;
   padding: 2px 6px;
   border-radius: 2px;
   flex-shrink: 0;
@@ -403,35 +407,36 @@ function drawSlip() {
 }
 
 .slip-actions {
-  margin-top: 16px;
+  margin-top: 18px;
   display: flex;
   justify-content: flex-end;
 }
 
 .carry-btn {
-  border: 1px solid rgba(168, 41, 33, 0.5);
+  border: 1px solid var(--cinnabar-border);
   background: transparent;
   color: var(--cinnabar);
   font-family: var(--font-serif);
   font-size: 13px;
   letter-spacing: 0.08em;
-  padding: 7px 15px;
-  border-radius: 3px;
+  padding: 7px 16px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .carry-btn:hover {
   background: var(--cinnabar);
-  color: #f8eedb;
+  border-color: var(--cinnabar);
+  color: #fcf9f2;
 }
 
 .slip-placeholder {
   width: 100%;
-  min-height: 250px;
-  border: 1px dashed rgba(229, 183, 105, 0.34);
-  border-radius: 4px;
-  background: rgba(24, 5, 8, 0.42);
+  min-height: 256px;
+  border: 1px dashed var(--ink-hairline-strong);
+  border-radius: 6px;
+  background: rgba(255, 252, 245, 0.025);
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -444,8 +449,8 @@ function drawSlip() {
 .placeholder-vertical {
   font-family: var(--font-serif);
   font-size: 13px;
-  letter-spacing: 0.28em;
-  color: rgba(229, 183, 105, 0.72);
+  letter-spacing: 0.3em;
+  color: var(--brass);
 }
 
 .slip-placeholder p {
@@ -453,19 +458,23 @@ function drawSlip() {
   font-family: var(--font-serif);
   font-size: 14px;
   line-height: 1.9;
-  color: rgba(244, 228, 200, 0.76);
+  color: var(--text-ivory-2);
 }
 
 .skip-link {
   border: none;
   background: transparent;
-  color: rgba(229, 183, 105, 0.85);
+  color: var(--text-ivory-3);
   font-family: var(--font-serif);
   font-size: 12.5px;
   letter-spacing: 0.1em;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.skip-link:hover {
+  color: var(--text-ivory);
 }
 
 .slip-unfold-enter-active,
@@ -492,7 +501,7 @@ function drawSlip() {
     grid-template-columns: 1fr;
   }
   .paper-slip {
-    padding: 20px;
+    padding: 22px 20px;
   }
 }
 </style>

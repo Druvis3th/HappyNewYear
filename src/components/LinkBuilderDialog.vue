@@ -85,9 +85,12 @@ defineExpose({ open, close });
     class="link-dialog"
   >
     <div class="dialog-head">
-      <div>
-        <h1 id="link-builder-title" class="dialog-title">生成专属定制链接</h1>
-        <p class="dialog-desc">填上对方称呼与落款，发出去即是专属元旦贺卡。</p>
+      <div class="head-title-group">
+        <span class="dialog-seal" aria-hidden="true">柬</span>
+        <div>
+          <h1 id="link-builder-title" class="dialog-title">生成专属定制链接</h1>
+          <p class="dialog-desc">填上对方称呼与落款，发出去即是专属元旦贺卡。</p>
+        </div>
       </div>
       <button type="button" class="icon-close" aria-label="关闭弹窗" @click="close">
         ✕
@@ -141,43 +144,65 @@ defineExpose({ open, close });
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 20px 22px 12px;
-  border-bottom: 1px solid var(--border);
+  padding: 22px 24px 14px;
+  border-bottom: 1px solid var(--paper-hairline);
+}
+
+.head-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog-seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .dialog-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
 }
 
 .dialog-desc {
   margin: 4px 0 0;
+  font-family: var(--font-serif);
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--ink-muted);
 }
 
 .icon-close {
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 4px;
   cursor: pointer;
   display: grid;
   place-items: center;
 }
 
 .icon-close:hover {
-  color: var(--text-primary);
-  background: var(--accent-soft);
+  color: var(--ink-primary);
+  background: var(--paper-muted);
 }
 
 .link-form {
-  padding: 16px 22px 22px;
+  padding: 18px 24px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -190,46 +215,57 @@ defineExpose({ open, close });
 }
 
 label {
-  font-size: 12px;
-  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
 }
 
 input {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(127, 127, 127, 0.08);
-  color: var(--text-primary);
+  border-radius: 4px;
+  border: 1px solid var(--paper-hairline-strong);
+  background: #ffffff;
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
   font-size: 16px;
   outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input::placeholder {
+  color: var(--ink-muted);
 }
 
 input:focus {
-  border-color: var(--border-strong);
+  border-color: var(--cinnabar);
+  box-shadow: 0 0 0 3px rgba(178, 44, 36, 0.1);
 }
 
 .preview-box {
-  padding: 11px 12px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  border: 1px solid var(--border);
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: var(--paper-canvas);
+  border: 1px solid var(--paper-hairline);
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
 .preview-label {
-  font-size: 11px;
-  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
 }
 
 .preview-url {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--accent);
+  color: var(--cinnabar);
   word-break: break-all;
-  line-height: 1.45;
+  line-height: 1.5;
   user-select: all;
 }
 
@@ -237,36 +273,41 @@ input:focus {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 2px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-hairline);
 }
 
 .btn-ghost,
 .btn-primary {
+  font-family: var(--font-serif);
+  letter-spacing: 0.1em;
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 13px;
   cursor: pointer;
 }
 
 .btn-ghost {
-  border: 1px solid var(--border);
+  border: 1px solid var(--paper-hairline-strong);
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
 }
 
 .btn-ghost:hover {
-  background: var(--accent-soft);
-  color: var(--text-primary);
+  background: var(--paper-muted);
+  color: var(--ink-primary);
 }
 
 .btn-primary {
-  border: 1px solid transparent;
-  background: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
+  border: 1px solid var(--cinnabar);
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  font-weight: 500;
 }
 
 .btn-primary:hover {
-  opacity: 0.92;
+  background: var(--cinnabar-hover);
+  border-color: var(--cinnabar-hover);
 }
 </style>

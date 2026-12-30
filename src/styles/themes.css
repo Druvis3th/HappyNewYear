@@ -1,42 +1,89 @@
 :root {
-  color-scheme: dark;
+  color-scheme: dark light;
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 
-  /* Modern Neo-Chinese Crimson Lacquer + Rice-Paper + Burnished Gold */
-  --lacquer-deep: #160406;
-  --lacquer-mid: #28080d;
-  --lacquer-warm: #3d0e15;
-  --cinnabar: #a82921;
-  --cinnabar-bright: #c93b2b;
+  /* =====================================================================
+   * 「宋韵极简 · 朱砂与玄墨」60-30-10 现代新中式设计系统
+   * 60% 主底：温润宣纸白 (#F6F1E7) / 松烟玄黑 (#100E0E) 明暗交替
+   * 30% 层次：素绢 (#FCF9F2) / 米灰 (#ECE5D8) / 玄灰 (#1B1817) + 1px 极细线
+   * 10% 点睛：矿石朱砂红 (#B22C24) + 低饱和哑光古铜 (#C7B08A)
+   * ===================================================================== */
 
-  --paper-bg: #f3e9d6;
-  --paper-bg-alt: #ebe0c9;
-  --paper-border: rgba(126, 86, 46, 0.24);
-  --ink-primary: #261712;
-  --ink-secondary: #513b31;
-  --ink-muted: #7e6456;
+  /* 暗调仪式色阶（序章 / 拾笺 / 终章 3D 羊舞台） */
+  --ink-void: #100e0e;
+  --ink-deep: #151212;
+  --ink-surface: #1b1817;
+  --ink-elevated: #231f1e;
+  --ink-hairline: rgba(244, 239, 230, 0.11);
+  --ink-hairline-strong: rgba(244, 239, 230, 0.24);
+  --text-ivory: #f4efe6;
+  --text-ivory-2: rgba(244, 239, 230, 0.72);
+  --text-ivory-3: rgba(244, 239, 230, 0.46);
 
-  --bg-canvas: radial-gradient(circle at 50% 32%, #400f16 0%, #24080c 54%, #140406 100%);
-  --surface: rgba(42, 10, 15, 0.78);
-  --surface-strong: rgba(46, 11, 16, 0.95);
-  --surface-hover: rgba(70, 17, 24, 0.88);
-  --border: rgba(226, 180, 104, 0.28);
-  --border-strong: rgba(238, 196, 118, 0.62);
+  /* 明调画册色阶（2026 回望 / 岁末翻历 / 灯下短笺 / 全部宣纸弹窗） */
+  --paper-canvas: #f6f1e7;
+  --paper-surface: #fcf9f2;
+  --paper-muted: #ede6d9;
+  --paper-hairline: rgba(29, 25, 23, 0.1);
+  --paper-hairline-strong: rgba(29, 25, 23, 0.22);
+  --ink-primary: #1d1917;
+  --ink-secondary: #524a44;
+  --ink-muted: #8a8077;
 
-  --text-primary: #f7edda;
-  --text-secondary: rgba(244, 229, 204, 0.84);
-  --text-muted: rgba(228, 198, 160, 0.68);
-  --accent: #e5b769;
-  --accent-text: #24070b;
-  --accent-soft: rgba(229, 183, 105, 0.15);
+  /* 10% 矿石朱砂红 + 低饱和哑金（克制点睛，绝不大面积铺黄） */
+  --cinnabar: #b22c24;
+  --cinnabar-hover: #99231c;
+  --cinnabar-soft: rgba(178, 44, 36, 0.08);
+  --cinnabar-border: rgba(178, 44, 36, 0.34);
+  --brass: #c7b08a;
+  --brass-soft: rgba(199, 176, 138, 0.14);
+  --brass-hairline: rgba(199, 176, 138, 0.26);
 
-  --shadow-lg: 0 24px 56px rgba(10, 2, 3, 0.62);
-  --backdrop: rgba(16, 3, 5, 0.72);
+  /* 兼容语义变量 */
+  --lacquer-deep: var(--ink-void);
+  --paper-bg: var(--paper-surface);
+  --paper-border: var(--paper-hairline);
+  --surface: rgba(24, 21, 20, 0.88);
+  --surface-strong: var(--paper-surface);
+  --border: var(--paper-hairline);
+  --border-strong: var(--paper-hairline-strong);
+  --text-primary: var(--text-ivory);
+  --text-secondary: var(--text-ivory-2);
+  --text-muted: var(--text-ivory-3);
+  --accent: var(--cinnabar);
+  --accent-text: #fcf9f2;
+  --accent-soft: var(--cinnabar-soft);
+
+  --shadow-soft: 0 12px 32px rgba(29, 25, 23, 0.06);
+  --shadow-lg: 0 24px 60px rgba(10, 8, 8, 0.38);
+  --backdrop: rgba(16, 14, 14, 0.62);
   --font-display: var(--font-serif);
   --font-num: var(--font-serif);
-  --radius-card: 10px;
+  --radius-card: 6px;
+  --radius-btn: 4px;
+
+  scrollbar-color: rgba(138, 128, 119, 0.45) transparent;
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  html,
+  .wall-list {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(138, 128, 119, 0.4);
+    border-radius: 3px;
+  }
 }
 
 *,
@@ -45,12 +92,17 @@
   box-sizing: border-box;
 }
 
+::selection {
+  background: rgba(178, 44, 36, 0.82);
+  color: #fcf9f2;
+}
+
 html {
   margin: 0;
   padding: 0;
   scroll-behavior: smooth;
-  background-color: var(--lacquer-deep);
-  color: var(--text-primary);
+  background-color: var(--ink-void);
+  color: var(--text-ivory);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -61,17 +113,17 @@ body {
   padding: 0;
   min-height: 100%;
   overflow-x: hidden;
-  background: var(--lacquer-deep);
+  background: var(--ink-void);
 }
 
-/* Subtle tactile Xuan-paper / lacquer grain overlay to remove flat digital feel */
+/* 极克制的纸面微颗粒纹理（2% 透明度，去除扁平电子感） */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.032;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -87,25 +139,45 @@ textarea {
   color: inherit;
 }
 
-/* Native <dialog> modern best practices */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 1.5px solid var(--cinnabar);
+  outline-offset: 2px;
+}
+
+/* 全部原生 <dialog> 统一为高雅宣纸白书匣（墨字 + 朱砂主操作，彻底去除暗红脏底） */
 dialog {
-  border: 1px solid var(--border-strong);
+  color-scheme: light;
+  position: fixed;
+  border: 1px solid rgba(29, 25, 23, 0.14);
   border-radius: var(--radius-card);
-  background: var(--surface-strong);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-lg);
+  background: var(--paper-surface);
+  color: var(--ink-primary);
+  box-shadow: 0 28px 68px rgba(10, 8, 8, 0.42);
   padding: 0;
   max-width: min(92vw, 468px);
   width: 100%;
   margin: auto;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+/* 顶部极细朱砂红装帧线 */
+dialog::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--cinnabar);
+  pointer-events: none;
 }
 
 dialog[open] {
   display: flex;
   flex-direction: column;
-  animation: dialogIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: dialogIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 dialog:modal {
@@ -114,8 +186,8 @@ dialog:modal {
 
 dialog::backdrop {
   background: var(--backdrop);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -123,7 +195,7 @@ dialog::backdrop {
 @keyframes dialogIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(8px) scale(0.985);
   }
   to {
     opacity: 1;

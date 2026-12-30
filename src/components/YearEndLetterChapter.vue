@@ -133,10 +133,12 @@ function handleToast() {
 </template>
 
 <style scoped>
+/* 宣纸白阅读章：让跨年四景与长信读起来沉静透气，底部以远山过渡进终章松烟夜空 */
 .shousui-section {
   position: relative;
-  padding: clamp(56px, 8vw, 96px) 20px clamp(92px, 11vw, 136px);
-  background: linear-gradient(180deg, #190407 0%, #26080d 55%, #160406 100%);
+  padding: clamp(64px, 8vw, 104px) 20px clamp(104px, 12vw, 148px);
+  background: var(--paper-canvas);
+  color: var(--ink-primary);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -150,7 +152,7 @@ function handleToast() {
 .section-intro {
   text-align: center;
   max-width: 600px;
-  margin-bottom: 34px;
+  margin-bottom: 38px;
 }
 
 .chapter-kicker {
@@ -158,7 +160,7 @@ function handleToast() {
   font-family: var(--font-serif);
   font-size: 12px;
   letter-spacing: 0.3em;
-  color: rgba(229, 183, 105, 0.84);
+  color: var(--cinnabar);
   margin-bottom: 10px;
 }
 
@@ -168,19 +170,19 @@ function handleToast() {
   font-size: clamp(24px, 3.6vw, 34px);
   font-weight: 500;
   letter-spacing: 0.14em;
-  color: #f8eedb;
+  color: var(--ink-primary);
 }
 
 .chapter-lead {
   margin: 12px 0 0;
   font-size: 14px;
-  line-height: 1.85;
-  color: rgba(242, 224, 198, 0.78);
+  line-height: 1.9;
+  color: var(--ink-secondary);
 }
 
 .taste-board {
   width: min(100%, 840px);
-  margin-bottom: 34px;
+  margin-bottom: 36px;
 }
 
 .taste-tabs {
@@ -192,11 +194,11 @@ function handleToast() {
 
 .taste-pill {
   text-align: left;
-  padding: 13px 16px;
+  padding: 14px 16px;
   border-radius: 4px;
-  border: 1px solid rgba(229, 183, 105, 0.25);
-  background: rgba(36, 8, 12, 0.62);
-  color: rgba(244, 228, 200, 0.76);
+  border: 1px solid var(--paper-hairline);
+  background: var(--paper-surface);
+  color: var(--ink-secondary);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -205,48 +207,54 @@ function handleToast() {
 }
 
 .taste-pill:hover {
-  border-color: rgba(229, 183, 105, 0.56);
-  color: #fbf3e4;
+  border-color: var(--paper-hairline-strong);
+  color: var(--ink-primary);
 }
 
 .taste-pill.active {
-  border-color: #e5b769;
-  background: rgba(114, 25, 28, 0.52);
-  color: #fbf3e4;
+  border-color: var(--cinnabar);
+  background: var(--paper-surface);
+  box-shadow: inset 0 2px 0 0 var(--cinnabar);
+  color: var(--ink-primary);
 }
 
 .taste-title {
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: #f2ca82;
+  color: var(--ink-primary);
+}
+
+.taste-pill.active .taste-title {
+  color: var(--cinnabar);
 }
 
 .taste-sub {
   font-size: 11.5px;
-  opacity: 0.8;
+  color: var(--ink-muted);
 }
 
 .taste-panel {
-  padding: 24px 28px;
-  border-radius: 4px;
-  border: 1px solid rgba(229, 183, 105, 0.34);
-  background: rgba(26, 6, 9, 0.68);
+  padding: 26px 30px;
+  border-radius: 6px;
+  border: 1px solid var(--paper-hairline);
+  background: var(--paper-surface);
+  box-shadow: var(--shadow-soft);
   display: grid;
   grid-template-columns: 72px 1fr;
-  gap: 22px;
+  gap: 24px;
   align-items: center;
 }
 
 .taste-glyph {
   writing-mode: vertical-rl;
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 600;
-  letter-spacing: 0.26em;
-  color: #e5b769;
-  border-right: 1px solid rgba(229, 183, 105, 0.28);
+  letter-spacing: 0.28em;
+  color: var(--cinnabar);
+  border-right: 1px solid var(--paper-hairline);
   padding-right: 18px;
   justify-self: center;
 }
@@ -255,8 +263,8 @@ function handleToast() {
   margin: 0;
   font-family: var(--font-serif);
   font-size: 15px;
-  line-height: 1.95;
-  color: rgba(247, 235, 214, 0.9);
+  line-height: 2;
+  color: var(--ink-primary);
 }
 
 .taste-detail {
@@ -264,18 +272,20 @@ function handleToast() {
   font-family: var(--font-serif);
   font-size: 12.5px;
   letter-spacing: 0.12em;
-  color: rgba(229, 183, 105, 0.82);
+  color: var(--ink-muted);
 }
 
+/* 素绢灯下短笺 */
 .letter-card {
   position: relative;
   z-index: 3;
   width: min(100%, 840px);
-  padding: clamp(26px, 4.5vw, 44px) clamp(20px, 4.5vw, 50px);
-  border-radius: 4px;
-  border: 1px solid rgba(229, 183, 105, 0.45);
-  background: linear-gradient(180deg, rgba(48, 12, 17, 0.84) 0%, rgba(28, 6, 9, 0.92) 100%);
-  box-shadow: 0 24px 56px rgba(8, 1, 2, 0.52);
+  padding: clamp(28px, 4.5vw, 48px) clamp(22px, 4.5vw, 52px);
+  border-radius: 6px;
+  border: 1px solid var(--paper-hairline);
+  border-top: 3px solid var(--cinnabar);
+  background: var(--paper-surface);
+  box-shadow: var(--shadow-soft);
 }
 
 .letter-salutation {
@@ -284,33 +294,34 @@ function handleToast() {
   justify-content: space-between;
   font-family: var(--font-serif);
   font-size: 17px;
+  font-weight: 600;
   letter-spacing: 0.14em;
-  color: #f3d293;
+  color: var(--ink-primary);
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(229, 183, 105, 0.22);
+  border-bottom: 1px solid var(--paper-hairline);
 }
 
 .letter-paragraphs {
-  margin: 20px 0 26px;
+  margin: 22px 0 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 .letter-paragraphs p {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 14.5px;
-  line-height: 2;
-  letter-spacing: 0.05em;
-  color: rgba(246, 234, 212, 0.86);
+  font-size: 15px;
+  line-height: 2.05;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
   text-indent: 2em;
 }
 
 .toast-ceremony {
-  padding: 20px 18px;
-  border-top: 1px dashed rgba(229, 183, 105, 0.26);
-  border-bottom: 1px dashed rgba(229, 183, 105, 0.26);
+  padding: 22px 18px;
+  border-top: 1px solid var(--paper-hairline);
+  border-bottom: 1px solid var(--paper-hairline);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -319,7 +330,7 @@ function handleToast() {
 }
 
 .cup-visual {
-  color: #e5b769;
+  color: var(--cinnabar);
 }
 
 .cup-visual.pulse {
@@ -341,14 +352,14 @@ function handleToast() {
 .toast-quote {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 14px;
-  line-height: 1.8;
-  color: #f5da9f;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--cinnabar);
   max-width: 520px;
 }
 
 .toast-quote.muted {
-  color: rgba(235, 208, 172, 0.72);
+  color: var(--ink-muted);
 }
 
 .toast-actions {
@@ -364,49 +375,54 @@ function handleToast() {
   font-family: var(--font-serif);
   font-size: 13.5px;
   letter-spacing: 0.12em;
-  padding: 9px 20px;
-  border-radius: 3px;
+  padding: 10px 22px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: opacity 0.16s ease, background 0.16s ease, transform 0.15s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
 }
 
 .toast-btn {
-  background: #e5b769;
-  color: #24070b;
-  border: 1px solid #f2ca82;
-  font-weight: 600;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  border: 1px solid var(--cinnabar);
+  font-weight: 500;
 }
 
 .toast-btn:hover {
-  opacity: 0.92;
+  background: var(--cinnabar-hover);
   transform: translateY(-1px);
 }
 
 .goto-finale-btn {
   background: transparent;
-  color: #f5e6cc;
-  border: 1px solid rgba(229, 183, 105, 0.46);
+  color: var(--ink-primary);
+  border: 1px solid var(--paper-hairline-strong);
 }
 
 .goto-finale-btn:hover {
-  background: rgba(229, 183, 105, 0.14);
+  background: var(--paper-muted);
+  border-color: var(--ink-primary);
 }
 
 .letter-sign {
-  margin: 20px 0 0;
+  margin: 22px 0 0;
   text-align: right;
   font-family: var(--font-serif);
   font-size: 13px;
   letter-spacing: 0.14em;
-  color: rgba(232, 204, 166, 0.78);
+  color: var(--ink-muted);
 }
 
 .bottom-mountains {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -1px;
   z-index: 1;
+}
+
+.bottom-mountains :deep(.orn-mountains) {
+  color: #100e0e;
 }
 
 @media (max-width: 720px) {
@@ -416,12 +432,12 @@ function handleToast() {
   .taste-panel {
     grid-template-columns: 1fr;
     gap: 12px;
-    padding: 18px 20px;
+    padding: 20px;
   }
   .taste-glyph {
     writing-mode: horizontal-tb;
     border-right: none;
-    border-bottom: 1px solid rgba(229, 183, 105, 0.24);
+    border-bottom: 1px solid var(--paper-hairline);
     padding-right: 0;
     padding-bottom: 8px;
     justify-self: start;

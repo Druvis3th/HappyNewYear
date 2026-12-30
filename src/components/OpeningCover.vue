@@ -105,22 +105,18 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
   justify-content: center;
   align-items: center;
   padding: 56px 24px 96px;
-  background: radial-gradient(circle at 50% 34%, #471119 0%, #26080d 55%, #160406 100%);
+  /* 纯正松烟玄黑 + 极微弱宫墙烛影，彻底摒弃暗褐红泥感 */
+  background:
+    radial-gradient(ellipse 62% 42% at 50% 24%, rgba(178, 44, 36, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, #100e0e 0%, #151212 68%, #181414 100%);
   overflow: hidden;
 }
 
 .cover-frame {
   position: absolute;
-  inset: 18px;
-  border: 1px solid rgba(229, 183, 105, 0.24);
+  inset: 20px;
+  border: 1px solid rgba(244, 239, 230, 0.1);
   pointer-events: none;
-}
-
-.cover-frame::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(229, 183, 105, 0.09);
 }
 
 .corner {
@@ -133,9 +129,9 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
 
 .lantern-hang {
   position: absolute;
-  top: 18px;
+  top: 20px;
   z-index: 2;
-  opacity: 0.85;
+  opacity: 0.65;
 }
 .lantern-hang.left { left: clamp(26px, 7vw, 112px); }
 .lantern-hang.right { right: clamp(26px, 7vw, 112px); }
@@ -146,7 +142,7 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
 .cover-inner {
   position: relative;
   z-index: 4;
-  max-width: 720px;
+  max-width: 700px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -158,42 +154,42 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 26px;
 }
 
 .ganzhi-line {
   font-family: var(--font-serif);
-  font-size: 13px;
-  letter-spacing: 0.34em;
-  color: rgba(235, 198, 134, 0.82);
+  font-size: 12.5px;
+  letter-spacing: 0.36em;
+  color: rgba(244, 239, 230, 0.56);
 }
 
 .salutation {
   font-family: var(--font-serif);
-  font-size: 15px;
-  letter-spacing: 0.16em;
-  color: #f8eedb;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--text-ivory);
   padding: 4px 16px;
-  border-top: 1px solid rgba(229, 183, 105, 0.45);
-  border-bottom: 1px solid rgba(229, 183, 105, 0.45);
+  border-left: 2px solid var(--cinnabar);
+  background: rgba(178, 44, 36, 0.14);
 }
 
 .title-lockup {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 24px;
 }
 
 .vertical-accent {
   writing-mode: vertical-rl;
   font-family: var(--font-serif);
-  font-size: 13px;
-  letter-spacing: 0.32em;
-  color: rgba(229, 183, 105, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  color: rgba(199, 176, 138, 0.62);
   padding: 8px 6px;
-  border-right: 1px solid rgba(229, 183, 105, 0.3);
+  border-right: 1px solid rgba(244, 239, 230, 0.14);
   user-select: none;
 }
 
@@ -206,25 +202,26 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
 .cover-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(28px, 5vw, 48px);
+  font-size: clamp(28px, 4.8vw, 46px);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  color: #f9f0de;
-  line-height: 1.3;
+  letter-spacing: 0.16em;
+  color: var(--text-ivory);
+  line-height: 1.32;
 }
 
 .cover-epigraph {
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(14px, 1.7vw, 15.5px);
-  line-height: 1.95;
-  color: rgba(242, 226, 200, 0.8);
+  font-size: clamp(14px, 1.65vw, 15px);
+  line-height: 2;
+  color: var(--text-ivory-2);
   letter-spacing: 0.06em;
-  max-width: 520px;
+  max-width: 500px;
 }
 
 .cover-cloud {
-  margin: 26px 0 22px;
+  margin: 28px 0 24px;
+  color: rgba(199, 176, 138, 0.42);
 }
 
 .cover-countdown {
@@ -232,18 +229,18 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 10px 18px;
-  padding: 10px 24px;
-  border: 1px solid rgba(229, 183, 105, 0.28);
-  background: rgba(24, 5, 8, 0.56);
+  gap: 10px 20px;
+  padding: 12px 26px;
+  border: 1px solid var(--ink-hairline);
+  background: rgba(255, 252, 245, 0.03);
   border-radius: 4px;
 }
 
 .cd-prefix {
   font-family: var(--font-serif);
   font-size: 12px;
-  letter-spacing: 0.18em;
-  color: rgba(229, 183, 105, 0.84);
+  letter-spacing: 0.2em;
+  color: var(--brass);
 }
 
 .cd-digits {
@@ -255,37 +252,37 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
 }
 
 .cd-digits strong {
-  font-size: clamp(20px, 2.8vw, 26px);
-  font-weight: 600;
-  color: #fbf3e4;
-  letter-spacing: 0.04em;
+  font-size: clamp(20px, 2.6vw, 25px);
+  font-weight: 500;
+  color: var(--text-ivory);
+  letter-spacing: 0.05em;
 }
 
 .cd-digits em {
   font-style: normal;
   font-size: 11px;
-  color: rgba(235, 205, 165, 0.72);
+  color: var(--text-ivory-3);
   margin-left: 3px;
 }
 
 .cd-digits i {
   font-style: normal;
-  color: rgba(229, 183, 105, 0.45);
+  color: rgba(244, 239, 230, 0.24);
 }
 
 .reached-text {
   font-family: var(--font-serif);
-  font-size: 16px;
-  letter-spacing: 0.14em;
-  color: #f9eed9;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--text-ivory);
 }
 
 .cover-actions {
-  margin-top: 28px;
+  margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .btn-folio-primary,
@@ -293,57 +290,59 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
   font-family: var(--font-serif);
   font-size: 14px;
   letter-spacing: 0.14em;
-  padding: 11px 24px;
-  border-radius: 3px;
+  padding: 11px 26px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
+/* 矿石朱砂红主按钮：克制而有力 */
 .btn-folio-primary {
-  background: #e5b769;
-  color: #24070b;
-  border: 1px solid #f0c980;
-  font-weight: 600;
+  background: var(--cinnabar);
+  color: #fcf9f2;
+  border: 1px solid var(--cinnabar);
+  font-weight: 500;
 }
 
 .btn-folio-primary:hover {
-  opacity: 0.92;
+  background: var(--cinnabar-hover);
+  border-color: var(--cinnabar-hover);
   transform: translateY(-1px);
 }
 
 .btn-folio-ghost {
-  background: rgba(34, 8, 12, 0.55);
-  color: #f5e6cc;
-  border: 1px solid rgba(229, 183, 105, 0.42);
+  background: transparent;
+  color: var(--text-ivory);
+  border: 1px solid var(--ink-hairline-strong);
 }
 
 .btn-folio-ghost:hover {
-  background: rgba(229, 183, 105, 0.14);
-  border-color: rgba(229, 183, 105, 0.72);
+  background: rgba(244, 239, 230, 0.06);
+  border-color: rgba(244, 239, 230, 0.45);
 }
 
 .cover-sign {
-  margin: 26px 0 0;
+  margin: 28px 0 0;
   font-family: var(--font-serif);
-  font-size: 13px;
-  letter-spacing: 0.18em;
-  color: rgba(232, 204, 166, 0.72);
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  color: var(--text-ivory-3);
 }
 
 .cover-horizon {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -1px;
   z-index: 2;
 }
 
 @media (max-width: 720px) {
   .cover-frame {
-    inset: 10px;
+    inset: 12px;
   }
   .lantern-hang {
-    transform: scale(0.76);
+    transform: scale(0.74);
     transform-origin: top center;
   }
   .lantern-hang.left { left: 16px; }
@@ -369,7 +368,7 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
     letter-spacing: 0.08em;
   }
   .cover-countdown {
-    padding: 8px 14px;
+    padding: 9px 14px;
     gap: 6px 10px;
   }
   .cd-digits {

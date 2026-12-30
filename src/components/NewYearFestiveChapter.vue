@@ -218,10 +218,12 @@ onMounted(() => {
 </template>
 
 <style scoped>
+/* 浅米宣纸画廊底：单向历极简翻历 + 素绢打卡九事 */
 .festive-section {
   position: relative;
-  padding: clamp(56px, 8vw, 96px) 20px clamp(64px, 8vw, 96px);
-  background: linear-gradient(180deg, #1a0508 0%, #2a090e 48%, #1a0508 100%);
+  padding: clamp(56px, 8vw, 96px) 20px clamp(72px, 9vw, 108px);
+  background: linear-gradient(180deg, #f6f1e7 0%, #efe8db 100%);
+  color: var(--ink-primary);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -233,8 +235,8 @@ onMounted(() => {
 
 .section-intro {
   text-align: center;
-  max-width: 620px;
-  margin-bottom: 34px;
+  max-width: 600px;
+  margin-bottom: 38px;
 }
 
 .chapter-kicker {
@@ -242,7 +244,7 @@ onMounted(() => {
   font-family: var(--font-serif);
   font-size: 12px;
   letter-spacing: 0.3em;
-  color: rgba(229, 183, 105, 0.84);
+  color: var(--cinnabar);
   margin-bottom: 10px;
 }
 
@@ -252,27 +254,27 @@ onMounted(() => {
   font-size: clamp(24px, 3.6vw, 34px);
   font-weight: 500;
   letter-spacing: 0.14em;
-  color: #f8eedb;
+  color: var(--ink-primary);
 }
 
 .chapter-lead {
   margin: 12px 0 0;
   font-size: 14px;
-  line-height: 1.85;
-  color: rgba(242, 224, 198, 0.78);
+  line-height: 1.9;
+  color: var(--ink-secondary);
 }
 
-/* 现代新中式撕页日历 */
+/* 单向历式极简台历：松烟黑装订脊 + 素白纸面 + 矿石朱砂大号日期 */
 .almanac-stage {
-  width: min(100%, 560px);
-  margin-bottom: 44px;
+  width: min(100%, 540px);
+  margin-bottom: 52px;
 }
 
 .almanac-board {
   border-radius: 6px;
-  border: 1px solid rgba(229, 183, 105, 0.45);
-  background: #3a0d13;
-  box-shadow: 0 26px 58px rgba(8, 1, 2, 0.56);
+  border: 1px solid var(--paper-hairline-strong);
+  background: var(--paper-surface);
+  box-shadow: 0 20px 48px rgba(29, 25, 23, 0.1);
   overflow: hidden;
 }
 
@@ -280,24 +282,24 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 20px;
-  background: linear-gradient(180deg, #59141a 0%, #3d0c11 100%);
-  border-bottom: 1px solid rgba(229, 183, 105, 0.42);
+  padding: 13px 22px;
+  background: #1b1817;
+  border-bottom: 2px solid var(--cinnabar);
 }
 
 .brass-rivet {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fae3ab, #b37e34);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  background: var(--brass);
+  opacity: 0.85;
 }
 
 .binding-title {
   font-family: var(--font-serif);
   font-size: 12px;
-  letter-spacing: 0.28em;
-  color: #f0ca82;
+  letter-spacing: 0.3em;
+  color: rgba(244, 239, 230, 0.86);
 }
 
 .almanac-pages-wrap {
@@ -306,8 +308,8 @@ onMounted(() => {
 }
 
 .cal-sheet {
-  padding: 26px 30px 28px;
-  background: linear-gradient(180deg, #f6eedb 0%, #eee2ca 100%);
+  padding: 28px 32px 28px;
+  background: var(--paper-surface);
   color: var(--ink-primary);
   display: flex;
   flex-direction: column;
@@ -318,8 +320,8 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: linear-gradient(180deg, #efe4ce 0%, #e4d4b7 100%);
-  border-top: 2px dashed rgba(126, 86, 46, 0.28);
+  background: #f3ece0;
+  border-top: 1px dashed rgba(29, 25, 23, 0.18);
   transform-origin: top right;
   transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
 }
@@ -334,7 +336,7 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(126, 86, 46, 0.24);
+  border-bottom: 1px solid var(--paper-hairline);
 }
 
 .cal-ym {
@@ -347,16 +349,16 @@ onMounted(() => {
 
 .cal-festival {
   font-family: var(--font-serif);
-  font-size: 12px;
+  font-size: 11.5px;
   letter-spacing: 0.14em;
-  color: #f8eedb;
+  color: #fcf9f2;
   background: var(--cinnabar);
   padding: 3px 10px;
   border-radius: 2px;
 }
 
 .cal-festival.muted {
-  background: rgba(94, 68, 54, 0.14);
+  background: var(--paper-muted);
   color: var(--ink-secondary);
 }
 
@@ -364,20 +366,20 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 20px;
-  margin: 18px 0 16px;
+  margin: 20px 0 16px;
 }
 
 .cal-big-day {
   font-family: var(--font-serif);
-  font-size: clamp(64px, 10vw, 84px);
+  font-size: clamp(66px, 10vw, 86px);
   font-weight: 600;
-  line-height: 0.95;
+  line-height: 0.92;
   color: var(--cinnabar);
   letter-spacing: -0.02em;
 }
 
 .cal-big-day.old {
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
 }
 
 .cal-day-meta {
@@ -399,14 +401,14 @@ onMounted(() => {
   font-size: 12px;
   letter-spacing: 0.16em;
   color: var(--cinnabar);
-  border: 1px solid rgba(168, 41, 33, 0.4);
+  border: 1px solid var(--cinnabar-border);
   padding: 2px 10px;
   border-radius: 2px;
 }
 
 .cal-tag.muted {
   color: var(--ink-secondary);
-  border-color: rgba(126, 86, 46, 0.35);
+  border-color: var(--paper-hairline-strong);
 }
 
 .cal-headline {
@@ -428,8 +430,8 @@ onMounted(() => {
 .cal-yiji {
   margin: 18px 0 0;
   padding: 12px 0;
-  border-top: 1px dashed rgba(126, 86, 46, 0.28);
-  border-bottom: 1px dashed rgba(126, 86, 46, 0.28);
+  border-top: 1px solid var(--paper-hairline);
+  border-bottom: 1px solid var(--paper-hairline);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -445,8 +447,8 @@ onMounted(() => {
   font-family: var(--font-serif);
   font-size: 11.5px;
   font-weight: 600;
-  color: #f8eedb;
-  background: #3d5a45;
+  color: #fcf9f2;
+  background: #3d5245;
   padding: 2px 6px;
   border-radius: 2px;
   flex-shrink: 0;
@@ -472,19 +474,19 @@ onMounted(() => {
   width: 100%;
   font-family: var(--font-serif);
   font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   padding: 13px 20px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: none;
   background: var(--cinnabar);
-  color: #f9eed9;
+  color: #fcf9f2;
   cursor: pointer;
-  transition: opacity 0.16s ease, transform 0.15s ease;
+  transition: background 0.16s ease, transform 0.15s ease;
 }
 
 .tear-btn:hover {
-  opacity: 0.92;
+  background: var(--cinnabar-hover);
   transform: translateY(-1px);
 }
 
@@ -502,43 +504,41 @@ onMounted(() => {
   font-size: 12.5px;
   letter-spacing: 0.08em;
   padding: 6px 13px;
-  border-radius: 3px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .cal-btn-sub {
-  border: 1px solid rgba(126, 86, 46, 0.32);
+  border: 1px solid var(--paper-hairline-strong);
   background: transparent;
   color: var(--ink-secondary);
 }
 
 .cal-btn-sub:hover {
-  background: rgba(126, 86, 46, 0.1);
+  background: var(--paper-muted);
   color: var(--ink-primary);
 }
 
 .cal-btn-accent {
   border: 1px solid var(--cinnabar);
   background: var(--cinnabar);
-  color: #f8eedb;
+  color: #fcf9f2;
 }
 
 .cal-btn-accent:hover {
-  opacity: 0.92;
+  background: var(--cinnabar-hover);
 }
 
-/* 宣纸岁末九事打卡笺 */
+/* 素绢岁末九事打卡笺 */
 .ritual-folio {
   width: min(100%, 880px);
-  background: linear-gradient(180deg, #f5ecd9 0%, #ede0c8 100%);
+  background: var(--paper-surface);
   color: var(--ink-primary);
-  border: 1px solid rgba(229, 183, 105, 0.55);
-  border-radius: 4px;
-  padding: clamp(24px, 4vw, 40px) clamp(18px, 4vw, 44px);
-  box-shadow:
-    0 24px 54px rgba(8, 1, 2, 0.5),
-    inset 0 0 0 6px rgba(168, 128, 76, 0.08);
+  border: 1px solid var(--paper-hairline);
+  border-radius: 6px;
+  padding: clamp(26px, 4vw, 44px) clamp(20px, 4vw, 46px);
+  box-shadow: var(--shadow-soft);
 }
 
 .ritual-head {
@@ -547,14 +547,14 @@ onMounted(() => {
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--paper-border);
+  border-bottom: 1px solid var(--paper-hairline);
 }
 
 .ritual-eyebrow {
   display: block;
   font-family: var(--font-serif);
   font-size: 11.5px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   color: var(--cinnabar);
   margin-bottom: 4px;
 }
@@ -582,10 +582,10 @@ onMounted(() => {
 }
 
 .ritual-mood {
-  margin: 14px 0 20px;
+  margin: 14px 0 22px;
   font-family: var(--font-serif);
   font-size: 13.5px;
-  line-height: 1.75;
+  line-height: 1.8;
   color: var(--ink-secondary);
 }
 
@@ -602,10 +602,10 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   text-align: left;
-  padding: 14px 14px 13px;
-  border-radius: 3px;
-  border: 1px solid rgba(126, 86, 46, 0.22);
-  background: rgba(255, 252, 245, 0.45);
+  padding: 15px 15px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--paper-hairline);
+  background: var(--paper-canvas);
   color: var(--ink-primary);
   cursor: pointer;
   display: flex;
@@ -615,13 +615,13 @@ onMounted(() => {
 }
 
 .ritual-card:hover {
-  border-color: rgba(168, 41, 33, 0.46);
-  background: rgba(255, 252, 245, 0.78);
+  border-color: var(--paper-hairline-strong);
+  background: #ffffff;
 }
 
 .ritual-card.done {
-  border-color: rgba(168, 41, 33, 0.52);
-  background: rgba(168, 41, 33, 0.07);
+  border-color: var(--cinnabar-border);
+  background: rgba(178, 44, 36, 0.05);
 }
 
 .ritual-top {
@@ -645,7 +645,7 @@ onMounted(() => {
   letter-spacing: 0.1em;
   padding: 2px 6px;
   border-radius: 2px;
-  border: 1px solid rgba(126, 86, 46, 0.3);
+  border: 1px solid var(--paper-hairline-strong);
   color: var(--ink-muted);
   flex-shrink: 0;
 }
@@ -653,14 +653,14 @@ onMounted(() => {
 .ritual-card.done .ritual-stamp {
   background: var(--cinnabar);
   border-color: var(--cinnabar);
-  color: #f8eedb;
-  font-weight: 600;
+  color: #fcf9f2;
+  font-weight: 500;
 }
 
 .ritual-detail {
   margin: 0;
   font-size: 12.5px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ink-secondary);
 }
 
@@ -676,7 +676,7 @@ onMounted(() => {
     grid-template-columns: 1fr;
   }
   .cal-sheet {
-    padding: 20px;
+    padding: 22px 20px;
   }
 }
 </style>
