@@ -5,7 +5,7 @@ export const SEED_BLESSINGS: BlessingItem[] = [
     id: 'seed-01',
     content: '2027 丁未羊年，愿你保有自己的节奏，少一点噪音，多一点清澈与笃定。',
     shortLabel: '清澈笃定',
-    author: 'punctum.',
+    author: '我的朋友',
     createdAt: '2026-12-30T14:00:00+08:00',
     pinned: true,
     isSeed: false,

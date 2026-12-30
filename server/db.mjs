@@ -70,6 +70,13 @@ export class BlessingStore {
       }
       stmt.free();
       this.persist();
+    } else {
+      this.db.run(
+        "UPDATE blessings SET author = '我的朋友' WHERE id = 'seed-01' AND author = 'punctum.'"
+      );
+      if (this.db.getRowsModified() > 0) {
+        this.persist();
+      }
     }
   }
 

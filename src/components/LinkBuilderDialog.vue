@@ -15,7 +15,7 @@ const emit = defineEmits<{
 
 const dialogRef = ref<HTMLDialogElement | null>(null);
 const toInput = ref('');
-const fromInput = ref('punctum.');
+const fromInput = ref('我的朋友');
 const copied = ref(false);
 
 let detachDismiss = () => {};
@@ -36,7 +36,7 @@ const generatedUrl = computed(() => {
   const toVal = toInput.value.trim();
   const fromVal = fromInput.value.trim();
   if (toVal) url.searchParams.set('to', toVal);
-  if (fromVal && fromVal !== 'punctum.') {
+  if (fromVal && fromVal !== '我的朋友') {
     url.searchParams.set('from', fromVal);
   }
   return url.toString();
@@ -44,7 +44,7 @@ const generatedUrl = computed(() => {
 
 function open() {
   toInput.value = props.currentTo;
-  fromInput.value = props.currentFrom || 'punctum.';
+  fromInput.value = props.currentFrom || '我的朋友';
   copied.value = false;
   dialogRef.value?.showModal();
 }
@@ -69,7 +69,7 @@ async function copyLink() {
 function applyPreview() {
   emit('apply', {
     to: toInput.value.trim(),
-    from: fromInput.value.trim() || 'punctum.',
+    from: fromInput.value.trim() || '我的朋友',
   });
   close();
 }
@@ -117,7 +117,7 @@ defineExpose({ open, close });
           v-model="fromInput"
           type="text"
           maxlength="20"
-          placeholder="默认 punctum."
+          placeholder="默认 我的朋友"
         />
       </div>
 

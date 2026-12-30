@@ -49,7 +49,7 @@ const CHAPTER_NAV: Array<{ id: ChapterId; label: string }> = [
 function parseInitialParams() {
   const params = new URLSearchParams(window.location.search);
   const to = (params.get('to') || '').trim().slice(0, 20);
-  const from = (params.get('from') || 'punctum.').trim().slice(0, 20) || 'punctum.';
+  const from = (params.get('from') || '我的朋友').trim().slice(0, 20) || '我的朋友';
   const wantAdmin = params.get('admin') === '1';
   return { to, from, wantAdmin };
 }
@@ -243,7 +243,7 @@ function handleApplyCustomLink(payload: { to: string; from: string }) {
   const url = new URL(window.location.href);
   if (payload.to) url.searchParams.set('to', payload.to);
   else url.searchParams.delete('to');
-  if (payload.from && payload.from !== 'punctum.') {
+  if (payload.from && payload.from !== '我的朋友') {
     url.searchParams.set('from', payload.from);
   } else {
     url.searchParams.delete('from');
