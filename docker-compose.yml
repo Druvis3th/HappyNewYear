@@ -1,0 +1,24 @@
+services:
+  hny2027:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: happy-new-year-2027
+    restart: unless-stopped
+    ports:
+      # Bind to localhost only so traffic flows through host Nginx HTTPS reverse proxy.
+      # If exposing directly without Nginx, change to "${HOST_PORT:-3001}:3001".
+      - "127.0.0.1:${HOST_PORT:-3001}:3001"
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      DB_PATH: /app/data/blessings.sqlite
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      ADMIN_PASSPHRASE: ${ADMIN_PASSPHRASE:?请在 .env 中配置 ADMIN_PASSPHRASE}
+      EXTRA_BLOCKED_WORDS: ${EXTRA_BLOCKED_WORDS:-}
+    volumes:
+      - ./data:/app/data
+    deploy:
+      resources:
+        limits:
+          memory: 256M

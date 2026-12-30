@@ -1,0 +1,25 @@
+{
+  "name": "happy-new-year-2027",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "server": "node server/index.mjs",
+    "build": "vite build",
+    "start": "node server/index.mjs",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "sql.js": "^1.17.0",
+    "three": "^0.168.0",
+    "vue": "^3.4.38"
+  },
+  "devDependencies": {
+    "@types/three": "^0.168.0",
+    "@vitejs/plugin-vue": "^4.6.2",
+    "typescript": "^5.5.4",
+    "vite": "^4.5.5"
+  }
+}

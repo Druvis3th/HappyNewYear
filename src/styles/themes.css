@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  /* Modern Neo-Chinese Crimson Lacquer + Rice-Paper + Burnished Gold */
+  --lacquer-deep: #160406;
+  --lacquer-mid: #28080d;
+  --lacquer-warm: #3d0e15;
+  --cinnabar: #a82921;
+  --cinnabar-bright: #c93b2b;
+
+  --paper-bg: #f3e9d6;
+  --paper-bg-alt: #ebe0c9;
+  --paper-border: rgba(126, 86, 46, 0.24);
+  --ink-primary: #261712;
+  --ink-secondary: #513b31;
+  --ink-muted: #7e6456;
+
+  --bg-canvas: radial-gradient(circle at 50% 32%, #400f16 0%, #24080c 54%, #140406 100%);
+  --surface: rgba(42, 10, 15, 0.78);
+  --surface-strong: rgba(46, 11, 16, 0.95);
+  --surface-hover: rgba(70, 17, 24, 0.88);
+  --border: rgba(226, 180, 104, 0.28);
+  --border-strong: rgba(238, 196, 118, 0.62);
+
+  --text-primary: #f7edda;
+  --text-secondary: rgba(244, 229, 204, 0.84);
+  --text-muted: rgba(228, 198, 160, 0.68);
+  --accent: #e5b769;
+  --accent-text: #24070b;
+  --accent-soft: rgba(229, 183, 105, 0.15);
+
+  --shadow-lg: 0 24px 56px rgba(10, 2, 3, 0.62);
+  --backdrop: rgba(16, 3, 5, 0.72);
+  --font-display: var(--font-serif);
+  --font-num: var(--font-serif);
+  --radius-card: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  background-color: var(--lacquer-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: var(--lacquer-deep);
+}
+
+/* Subtle tactile Xuan-paper / lacquer grain overlay to remove flat digital feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Native <dialog> modern best practices */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface-strong);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  padding: 0;
+  max-width: min(92vw, 468px);
+  width: 100%;
+  margin: auto;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialogIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  dialog[open] {
+    animation: none;
+  }
+}
