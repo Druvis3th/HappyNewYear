@@ -134,16 +134,16 @@ defineProps<{
   height: 112px;
   color: rgba(199, 176, 138, 0.58);
   transform-origin: 50% 0%;
-  animation: lanternSway 7s ease-in-out infinite;
+  animation: lanternSway 4.8s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes lanternSway {
   0%, 100% {
-    transform: rotate(-1.8deg);
+    transform: rotate(-2.1deg);
   }
   50% {
-    transform: rotate(1.8deg);
+    transform: rotate(2.1deg);
   }
 }
 

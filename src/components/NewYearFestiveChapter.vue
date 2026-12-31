@@ -5,6 +5,7 @@ import {
   YEAR_END_RITUALS,
   type AlmanacPage,
 } from '../data/newYearFestive';
+import { folkAudio } from '../audio/folkShortTune';
 import ChineseOrnaments from './ChineseOrnaments.vue';
 
 const RITUAL_STORAGE_KEY = 'hny2027_rituals_v1';
@@ -36,21 +37,25 @@ const festiveMood = computed(() => {
 function tearOldYear() {
   if (tearing.value || torn2026.value) return;
   tearing.value = true;
+  folkAudio.playSfx('tear');
   window.setTimeout(() => {
     torn2026.value = true;
     tearing.value = false;
-  }, 460);
+  }, 340);
 }
 
 function resetCalendar() {
+  folkAudio.playSfx('tab');
   torn2026.value = false;
 }
 
 function nextAlmanacPage() {
+  folkAudio.playSfx('tab');
   pageIdx.value = (pageIdx.value + 1) % NEW_YEAR_ALMANAC_PAGES.length;
 }
 
 function toggleRitual(id: string) {
+  folkAudio.playSfx('tab');
   if (checkedIds.value.includes(id)) {
     checkedIds.value = checkedIds.value.filter((item) => item !== id);
   } else {
@@ -221,7 +226,7 @@ onMounted(() => {
 /* 浅米宣纸画廊底：单向历极简翻历 + 素绢打卡九事 */
 .festive-section {
   position: relative;
-  padding: clamp(56px, 8vw, 96px) 20px clamp(72px, 9vw, 108px);
+  padding: clamp(44px, 6vw, 72px) 20px clamp(52px, 7vw, 80px);
   background: linear-gradient(180deg, #f6f1e7 0%, #efe8db 100%);
   color: var(--ink-primary);
   display: flex;
@@ -230,13 +235,13 @@ onMounted(() => {
 }
 
 .top-cloud {
-  margin-bottom: 34px;
+  margin-bottom: 24px;
 }
 
 .section-intro {
   text-align: center;
   max-width: 600px;
-  margin-bottom: 38px;
+  margin-bottom: 28px;
 }
 
 .chapter-kicker {
@@ -267,7 +272,7 @@ onMounted(() => {
 /* 单向历式极简台历：松烟黑装订脊 + 素白纸面 + 矿石朱砂大号日期 */
 .almanac-stage {
   width: min(100%, 540px);
-  margin-bottom: 52px;
+  margin-bottom: 36px;
 }
 
 .almanac-board {
@@ -323,7 +328,7 @@ onMounted(() => {
   background: #f3ece0;
   border-top: 1px dashed rgba(29, 25, 23, 0.18);
   transform-origin: top right;
-  transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+  transition: transform 0.34s cubic-bezier(0.32, 0, 0.18, 1), opacity 0.32s ease;
 }
 
 .cal-sheet.old-year.tearing {

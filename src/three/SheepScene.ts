@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { BlessingItem } from '../types/blessing';
 import type { ThemeSpec } from '../themes/themes';
+import { folkAudio } from '../audio/folkShortTune';
 import { generateSheepCloud, type BlessingAnchor, type SheepCloudData } from './sheepGeometry';
 import { FireworkSystem } from './fireworks';
 
@@ -246,6 +247,7 @@ export class SheepScene implements SheepSceneController {
   private midnightActive = false;
   private midnightBlend = 0;
   private midnightFireworkTimer = 0;
+  private ambientFireworkTimer = 2.8;
 
   // Raycaster
   private raycaster = new THREE.Raycaster();
@@ -768,8 +770,10 @@ export class SheepScene implements SheepSceneController {
       const hitNode = this.raycastFrontBlessing();
       if (hitNode) {
         hitNode.pulse = 1.0;
+        folkAudio.playSfx('tab');
         this.onSelectBlessing(hitNode.blessing);
       } else {
+        folkAudio.playSfx('firework');
         this.triggerFirework(this.pointerNdc.x, this.pointerNdc.y);
       }
     }
@@ -875,7 +879,7 @@ export class SheepScene implements SheepSceneController {
       if (this.idleResumeDelay > 0) {
         this.idleResumeDelay = Math.max(0, this.idleResumeDelay - dt);
       } else {
-        const orbitSpeed = this.reducedMotion ? 0.04 : this.midnightActive ? 0.22 : 0.14;
+        const orbitSpeed = this.reducedMotion ? 0.05 : this.midnightActive ? 0.25 : 0.175;
         this.targetRotY += orbitSpeed * dt;
       }
     }
@@ -892,11 +896,19 @@ export class SheepScene implements SheepSceneController {
     this.sheepMaterial.uniforms.uTime.value = this.elapsedTotal;
     this.sheepMaterial.uniforms.uMidnight.value = this.midnightBlend;
 
-    if (this.midnightActive && !this.reducedMotion) {
-      this.midnightFireworkTimer -= dt;
-      if (this.midnightFireworkTimer <= 0) {
-        this.fireworks.spawnRandomBackdrop(0.95 + Math.random() * 0.3);
-        this.midnightFireworkTimer = 1.15 + Math.random() * 1.1;
+    if (!this.reducedMotion) {
+      if (this.midnightActive) {
+        this.midnightFireworkTimer -= dt;
+        if (this.midnightFireworkTimer <= 0) {
+          this.fireworks.spawnRandomBackdrop(0.95 + Math.random() * 0.3);
+          this.midnightFireworkTimer = 0.85 + Math.random() * 0.75;
+        }
+      } else {
+        this.ambientFireworkTimer -= dt;
+        if (this.ambientFireworkTimer <= 0) {
+          this.fireworks.spawnRandomBackdrop(0.78 + Math.random() * 0.22);
+          this.ambientFireworkTimer = 3.4 + Math.random() * 2.0;
+        }
       }
     }
 

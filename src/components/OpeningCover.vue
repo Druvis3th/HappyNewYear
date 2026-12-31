@@ -79,7 +79,7 @@ const isMidnight = computed(() => props.countdown.reached || props.previewMidnig
 
       <div class="cover-actions">
         <button type="button" class="btn-folio-primary" @click="emit('scroll-retro')">
-          展卷回望丙午 ↓
+          启乐展卷 · 回望丙午 ↓
         </button>
         <button type="button" class="btn-folio-ghost" @click="emit('scroll-finale')">
           直达 3D 祝福羊

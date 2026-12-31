@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { NEW_YEAR_SCENES, TOAST_LINES } from '../data/newYearFestive';
+import { folkAudio } from '../audio/folkShortTune';
 import ChineseOrnaments from './ChineseOrnaments.vue';
 
 defineProps<{
@@ -32,8 +33,16 @@ const toastButtonLabel = computed(() => {
   return '三杯已尽 · 再敬一杯';
 });
 
+function selectScene(id: string) {
+  if (activeSceneId.value !== id) {
+    activeSceneId.value = id;
+    folkAudio.playSfx('tab');
+  }
+}
+
 function handleToast() {
   toastStep.value = toastStep.value >= TOAST_LINES.length ? 1 : toastStep.value + 1;
+  folkAudio.playSfx('toast');
   clinkPulse.value = false;
   requestAnimationFrame(() => {
     clinkPulse.value = true;
@@ -64,7 +73,7 @@ function handleToast() {
           :aria-selected="activeSceneId === item.id"
           class="taste-pill"
           :class="{ active: activeSceneId === item.id }"
-          @click="activeSceneId = item.id"
+          @click="selectScene(item.id)"
         >
           <span class="taste-title">{{ item.title }}</span>
           <span class="taste-sub">{{ item.sub }}</span>
@@ -136,7 +145,7 @@ function handleToast() {
 /* 宣纸白阅读章：让跨年四景与长信读起来沉静透气，底部以远山过渡进终章松烟夜空 */
 .shousui-section {
   position: relative;
-  padding: clamp(64px, 8vw, 104px) 20px clamp(104px, 12vw, 148px);
+  padding: clamp(48px, 6vw, 76px) 20px clamp(86px, 9.5vw, 120px);
   background: var(--paper-canvas);
   color: var(--ink-primary);
   display: flex;
@@ -146,13 +155,13 @@ function handleToast() {
 }
 
 .top-cloud {
-  margin-bottom: 34px;
+  margin-bottom: 24px;
 }
 
 .section-intro {
   text-align: center;
   max-width: 600px;
-  margin-bottom: 38px;
+  margin-bottom: 28px;
 }
 
 .chapter-kicker {

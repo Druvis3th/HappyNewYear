@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { RETROSPECTIVE_2026, type ChronicleVolume } from '../data/retrospective2026';
+import { folkAudio } from '../audio/folkShortTune';
 import ChineseOrnaments from './ChineseOrnaments.vue';
 
 const emit = defineEmits<{
@@ -14,7 +15,15 @@ const activeVolume = computed(
   () => RETROSPECTIVE_2026.find((v) => v.id === activeVolumeId.value) ?? RETROSPECTIVE_2026[0]
 );
 
+function selectVolume(id: ChronicleVolume['id']) {
+  if (activeVolumeId.value !== id) {
+    activeVolumeId.value = id;
+    folkAudio.playSfx('tab');
+  }
+}
+
 function nextVolumeOrScroll() {
+  folkAudio.playSfx('tab');
   const idx = RETROSPECTIVE_2026.findIndex((v) => v.id === activeVolumeId.value);
   if (idx >= 0 && idx < RETROSPECTIVE_2026.length - 1) {
     activeVolumeId.value = RETROSPECTIVE_2026[idx + 1].id;
@@ -56,7 +65,7 @@ const nextLabel = computed(() => {
         :aria-selected="activeVolumeId === vol.id"
         class="volume-tab"
         :class="{ active: activeVolumeId === vol.id }"
-        @click="activeVolumeId = vol.id"
+        @click="selectVolume(vol.id)"
       >
         <span class="tab-num">{{ vol.volumeNum }}</span>
         <span class="tab-name">{{ vol.title }}</span>
@@ -113,7 +122,7 @@ const nextLabel = computed(() => {
 /* 全幅宣纸白展厅：大面积留白 + 松墨正黑 + 朱砂点睛 */
 .retro-section {
   position: relative;
-  padding: clamp(76px, 10vw, 124px) 20px clamp(68px, 8vw, 104px);
+  padding: clamp(52px, 6.5vw, 84px) 20px clamp(48px, 6vw, 76px);
   background: var(--paper-canvas);
   color: var(--ink-primary);
   display: flex;
@@ -124,7 +133,7 @@ const nextLabel = computed(() => {
 .section-intro {
   text-align: center;
   max-width: 600px;
-  margin-bottom: 38px;
+  margin-bottom: 28px;
 }
 
 .chapter-kicker {

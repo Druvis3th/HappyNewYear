@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { FORTUNE_SLIPS, type FortuneSlip } from '../data/fortuneSlips';
+import { folkAudio } from '../audio/folkShortTune';
 import ChineseOrnaments from './ChineseOrnaments.vue';
 
 const emit = defineEmits<{
@@ -15,6 +16,7 @@ let lastIndex = -1;
 function drawSlip() {
   if (shaking.value) return;
   shaking.value = true;
+  folkAudio.playSfx('shake');
 
   window.setTimeout(() => {
     let idx = Math.floor(Math.random() * FORTUNE_SLIPS.length);
@@ -24,7 +26,8 @@ function drawSlip() {
     lastIndex = idx;
     currentSlip.value = FORTUNE_SLIPS[idx];
     shaking.value = false;
-  }, 560);
+    folkAudio.playSfx('fortune');
+  }, 420);
 }
 </script>
 
@@ -175,9 +178,9 @@ function drawSlip() {
 /* 仪式感松烟玄黑章：衬托朱漆竹筒与素白宣纸签文 */
 .fortune-section {
   position: relative;
-  padding: clamp(68px, 9vw, 112px) 20px clamp(76px, 10vw, 120px);
+  padding: clamp(50px, 6.5vw, 82px) 20px clamp(56px, 7vw, 86px);
   background:
-    radial-gradient(ellipse 56% 40% at 50% 30%, rgba(178, 44, 36, 0.12) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 40% at 50% 30%, rgba(178, 44, 36, 0.14) 0%, transparent 72%),
     linear-gradient(180deg, #131111 0%, #171414 100%);
   color: var(--text-ivory);
   display: flex;
@@ -186,14 +189,14 @@ function drawSlip() {
 }
 
 .top-cloud {
-  margin-bottom: 36px;
+  margin-bottom: 24px;
   color: rgba(199, 176, 138, 0.36);
 }
 
 .section-intro {
   text-align: center;
   max-width: 580px;
-  margin-bottom: 42px;
+  margin-bottom: 30px;
 }
 
 .chapter-kicker {

@@ -12,7 +12,9 @@ import {
 } from './api/blessingsApi';
 import { SheepScene, type SheepSceneController } from './three/SheepScene';
 import { SheepFallback2D } from './three/SheepFallback2D';
+import { folkAudio } from './audio/folkShortTune';
 import type { CountdownParts } from './components/CountdownHeader.vue';
+import MusicToggle from './components/MusicToggle.vue';
 import OpeningCover from './components/OpeningCover.vue';
 import Retrospective2026 from './components/Retrospective2026.vue';
 import NewYearFestiveChapter from './components/NewYearFestiveChapter.vue';
@@ -119,7 +121,10 @@ function showToast(msg: string) {
   }, 2800);
 }
 
-function scrollToChapter(id: ChapterId) {
+function scrollToChapter(id: ChapterId, startMusic = false) {
+  if (startMusic) {
+    void folkAudio.startIfNotMuted();
+  }
   const el = document.getElementById(id);
   el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -154,6 +159,7 @@ async function handleSubmitBlessing(payload: { content: string; author: string }
     blessings.value = [created, ...blessings.value.filter((b) => b.id !== created.id)];
     composerRef.value?.resetAndClose();
     selectedBlessing.value = null;
+    folkAudio.playSfx('wish');
     sceneController?.flyInBlessing(created);
     showToast(`「${created.shortLabel}」已飞入二零二七祝福羊`);
   } catch (err) {
@@ -257,10 +263,12 @@ function handleApplyCustomLink(payload: { to: string; from: string }) {
 }
 
 function launchFireworkSalvo() {
+  folkAudio.playSfx('firework');
   sceneController?.triggerFirework();
   window.setTimeout(() => {
+    folkAudio.playSfx('firework');
     sceneController?.triggerFirework();
-  }, 320);
+  }, 260);
 }
 
 function handleKeydown(e: KeyboardEvent) {
@@ -319,8 +327,14 @@ onMounted(() => {
         sceneController?.setVisible(visible);
         if (visible && !hasGreetedFinale) {
           hasGreetedFinale = true;
-          window.setTimeout(() => sceneController?.triggerFirework(), 260);
-          window.setTimeout(() => sceneController?.triggerFirework(), 680);
+          window.setTimeout(() => {
+            folkAudio.playSfx('firework');
+            sceneController?.triggerFirework();
+          }, 180);
+          window.setTimeout(() => {
+            folkAudio.playSfx('firework');
+            sceneController?.triggerFirework();
+          }, 480);
         }
       },
       { threshold: 0.12 }
@@ -358,11 +372,15 @@ onBeforeUnmount(() => {
   finaleObserver?.disconnect();
   sceneController?.dispose();
   sceneController = null;
+  folkAudio.stop(false);
 });
 </script>
 
 <template>
   <main class="folio-shell">
+    <!-- 右上角新中式民乐短调开关 -->
+    <MusicToggle />
+
     <!-- 右侧极简竖排章节导览 -->
     <nav class="chapter-rail" aria-label="长卷章节导航">
       <button
@@ -385,8 +403,8 @@ onBeforeUnmount(() => {
       :from-name="fromName"
       :countdown="countdown"
       :preview-midnight="previewMidnight"
-      @scroll-retro="scrollToChapter('chapter-2026')"
-      @scroll-finale="scrollToChapter('chapter-sheep')"
+      @scroll-retro="scrollToChapter('chapter-2026', true)"
+      @scroll-finale="scrollToChapter('chapter-sheep', true)"
     />
 
     <!-- 卷壹 · 丙午记事（2026 回望：智涌 AI / 格物科学 / 人间烟火） -->
